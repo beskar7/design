@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beskar7 Foundations</title>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="packages/design/tokens.css">
+<link rel="stylesheet" href="packages/design/src/styles/components.css">
+<style>
+  /* Layout: a narrow rail of section links beside one reading column; the rail folds away on phones. */
+  html, body { margin: 0; }
+  body { background: var(--bg); }
+  .shell { display: grid; grid-template-columns: 220px minmax(0, 1fr); max-width: var(--page-max); margin: 0 auto; }
+  .rail { position: sticky; top: 0; align-self: start; height: 100vh; box-sizing: border-box; padding: var(--space-32) var(--space-24); border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: var(--space-24); }
+  .rail nav { display: grid; gap: var(--space-4); }
+  .rail nav a { color: var(--sub); text-decoration: none; font-size: var(--text-label); padding: var(--space-4) 0; }
+  .rail nav a:hover { color: var(--ink); }
+  .rail img { width: 150px; height: auto; }
+  main { padding: var(--space-48) max(16px, var(--space-48)); display: grid; gap: var(--space-96); min-width: 0; }
+  section { display: grid; gap: var(--space-24); min-width: 0; }
+  .intro { display: grid; gap: var(--space-16); max-width: 46rem; }
+  .prose { max-width: 42rem; color: var(--sub); margin: 0; }
+  .grid { display: grid; gap: var(--space-16); grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); }
+  .grid--marks { grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr)); }
+  .grid--lockups { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+  .row { display: flex; flex-wrap: wrap; gap: var(--space-12); align-items: center; }
+  .stack { display: grid; gap: var(--space-12); }
+  .sub-h { margin: var(--space-16) 0 0; }
+
+  .logo-tile { display: grid; place-items: center; min-height: 180px; border-radius: var(--radius-base); border: 1px solid var(--line); padding: var(--space-24); }
+  .logo-tile img { max-height: 120px; width: auto; max-width: 100%; }
+  .on-void { background: var(--void); border-color: var(--void); }
+  .on-plate { background: var(--plate-1); }
+  .on-forge { background: var(--forge); border-color: var(--forge); }
+  .caption { font-size: var(--text-min); color: var(--muted); font-family: var(--font-mono); }
+
+  .swatch { border: 1px solid var(--line); border-radius: var(--radius-base); overflow: hidden; background: var(--surface); }
+  .swatch__chip { height: 88px; background: var(--b7-c); display: flex; align-items: flex-end; padding: var(--space-8) var(--space-12); color: var(--b7-c-ink, var(--void)); font-size: var(--text-label); font-weight: var(--text-label-weight); }
+  .swatch__meta { padding: var(--space-12); display: grid; gap: 2px; }
+  .swatch__meta strong { font-size: var(--text-label); }
+  .swatch__meta span { font-family: var(--font-mono); font-size: var(--text-min); color: var(--muted); }
+  .swatch__meta p { margin: var(--space-4) 0 0; font-size: var(--text-min); color: var(--sub); line-height: 1.5; }
+  .ramp { display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); border-radius: var(--radius-base); overflow: hidden; border: 1px solid var(--line); }
+  .ramp div { aspect-ratio: 1 / 1.4; background: var(--b7-c); display: flex; align-items: flex-end; justify-content: center; padding-bottom: var(--space-8); font-family: var(--font-mono); font-size: var(--text-min); color: var(--b7-c-ink); }
+
+  .themes { display: grid; gap: var(--space-16); grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+  .theme-card { border-radius: var(--radius-lg); padding: var(--space-24); background: var(--bg); border: 1px solid var(--line); display: grid; gap: var(--space-16); }
+
+  .specimen { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: var(--space-16); align-items: baseline; padding: var(--space-16) 0; border-top: 1px solid var(--line); }
+  .specimen .caption { line-height: 1.5; }
+  .scale { display: flex; align-items: flex-end; gap: var(--space-12); flex-wrap: wrap; }
+  .scale div { background: var(--accent-soft); border: 1px solid var(--accent-line); }
+  .radii div { width: 72px; height: 48px; background: var(--raised); border: 1px solid var(--line-strong); }
+
+  .rules { display: grid; gap: var(--space-16); grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+  .rule { display: grid; gap: var(--space-8); }
+  .rule .b7-overline { color: var(--b7-tone-text); }
+
+  @media (max-width: 860px) {
+    .shell { grid-template-columns: minmax(0, 1fr); }
+    .rail { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); flex-direction: row; align-items: center; justify-content: space-between; padding: var(--space-16); }
+    .rail nav { display: none; }
+    .rail img { width: 120px; }
+    main { padding: var(--space-32) 16px; gap: var(--space-64); }
+    .specimen { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+    .ramp { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  }
+</style>
+</head>
+<body class="b7">
+<div class="shell">
+  <aside class="rail">
+    <picture>
+      <source srcset="assets/logos/beskar7-horizontal-color-dark.svg" media="(prefers-color-scheme: dark)">
+      <img id="rail-logo" src="assets/logos/beskar7-horizontal-color-light.svg" alt="Beskar7">
+    </picture>
+    <nav aria-label="Sections">
+      <a href="#logo">Logo</a>
+      <a href="#color">Colour</a>
+      <a href="#status">Host status</a>
+      <a href="#type">Type</a>
+      <a href="#space">Space and shape</a>
+      <a href="#components">Components</a>
+      <a href="#voice">Voice</a>
+    </nav>
+    <button class="b7-btn b7-btn--secondary b7-btn--sm" id="theme-toggle" type="button">Dark theme</button>
+  </aside>
+
+  <main>
+    <header class="intro">
+      <span class="b7-overline">Design system · v0.1</span>
+      <h1 class="b7-display">Beskar7 Foundations</h1>
+      <p class="b7-lead">The visual language of Beskar7, the Cluster API provider that turns bare-metal hosts into Kubernetes machines over Redfish and iPXE. Steel from the mark, forge amber for action, and one plate shape that carries status everywhere.</p>
+    </header>
+
+    <!-- LOGO -->
+    <section id="logo">
+      <span class="b7-overline">01 · Logo</span>
+      <h2 class="b7-h1">Three plates, stacked</h2>
+      <p class="prose">The mark is an isometric stack of beskar plates: a notched top plate over two chevrons, the lower faces of the plates beneath. It reads as hardware racked in a row, and as a machine being built layer by layer. The colour mark sits on void or on the top-plate canvas; everywhere else use the one-colour versions.</p>
+      <div class="grid grid--marks">
+        <figure class="stack" style="margin:0"><div class="logo-tile on-void"><img src="assets/logos/beskar7-mark-color-dark.svg" alt="Beskar7 mark on void"></div><figcaption class="caption">beskar7-mark-color-dark.svg</figcaption></figure>
+        <figure class="stack" style="margin:0"><div class="logo-tile on-plate"><img src="assets/logos/beskar7-mark-color-light.svg" alt="Beskar7 mark on the light canvas"></div><figcaption class="caption">beskar7-mark-color-light.svg</figcaption></figure>
+        <figure class="stack" style="margin:0"><div class="logo-tile on-forge"><img src="assets/logos/beskar7-mark-black.svg" alt="One-colour Beskar7 mark on forge amber"></div><figcaption class="caption">beskar7-mark-black.svg on forge</figcaption></figure>
+        <figure class="stack" style="margin:0"><div class="logo-tile on-void"><img src="assets/logos/beskar7-mark-white.svg" alt="One-colour white Beskar7 mark"></div><figcaption class="caption">beskar7-mark-white.svg</figcaption></figure>
+      </div>
+      <div class="grid grid--lockups">
+        <figure class="stack" style="margin:0"><div class="logo-tile on-void"><img src="assets/logos/beskar7-horizontal-color-dark.svg" alt="Horizontal Beskar7 logo on void"></div><figcaption class="caption">beskar7-horizontal-color-dark.svg</figcaption></figure>
+        <figure class="stack" style="margin:0"><div class="logo-tile on-plate"><img src="assets/logos/beskar7-horizontal-color-light.svg" alt="Horizontal Beskar7 logo on the light canvas"></div><figcaption class="caption">beskar7-horizontal-color-light.svg</figcaption></figure>
+      </div>
+      <div class="rules">
+        <div class="rule b7-tone-ready"><span class="b7-overline">Do</span><p class="prose">Keep clear space of one plate thickness (the height of a chevron) on every side. Minimum size: 20px tall for the mark, 96px wide for the horizontal logo.</p></div>
+        <div class="rule b7-tone-ready"><span class="b7-overline">Do</span><p class="prose">Write the name Beskar7 in text: capital B, no space before the 7. The wordmark is lower-case <span class="b7-code">beskar7</span>, as the command and the repository are.</p></div>
+        <div class="rule b7-tone-error"><span class="b7-overline">Don't</span><p class="prose">Recolour single plates, add amber to the mark, rotate it off the isometric axis, outline it or set it on a photo. Amber is for actions; the mark stays steel.</p></div>
+      </div>
+    </section>
+
+    <!-- COLOUR -->
+    <section id="color">
+      <span class="b7-overline">02 · Colour</span>
+      <h2 class="b7-h1">Steel and forge</h2>
+      <p class="prose">Every neutral comes from the three plates of the mark, a cool blue-grey; there is no pure grey and no pure black anywhere. Forge amber is the single accent: the primary action, the active tab, the focus ring, the claimed host. Text on amber is always void.</p>
+      <div class="grid" id="brand-swatches"></div>
+      <h3 class="b7-h3 sub-h">Steel ramp</h3>
+      <div class="ramp" id="steel-ramp" aria-label="Steel ramp from 50 to 950"></div>
+      <h3 class="b7-h3 sub-h">Two themes</h3>
+      <p class="prose">Light is the default: the top-plate canvas with white surfaces. Dark grounds in void-tinted steel, never navy and never neutral grey. Both themes keep body text at 4.5:1 or better; <span class="b7-code">npm run check</span> fails a pair that drops under it.</p>
+      <div class="themes">
+        <div class="theme-card" data-theme="light">
+          <span class="b7-overline">Light</span>
+          <div class="b7-card stack"><span class="b7-label">bmh-r12-04</span><span class="b7-status b7-tone-ready">Ready</span><p class="prose" style="font-size:var(--text-label)">Sub text sits on surface; <a href="#color">links</a> use the deep amber.</p><div class="row"><button class="b7-btn b7-btn--primary b7-btn--sm" type="button">Claim host</button><button class="b7-btn b7-btn--secondary b7-btn--sm" type="button">Inspect</button></div></div>
+        </div>
+        <div class="theme-card" data-theme="dark">
+          <span class="b7-overline">Dark</span>
+          <div class="b7-card stack"><span class="b7-label">bmh-r12-04</span><span class="b7-status b7-tone-ready">Ready</span><p class="prose" style="font-size:var(--text-label)">Sub text sits on surface; <a href="#color">links</a> use the light amber.</p><div class="row"><button class="b7-btn b7-btn--primary b7-btn--sm" type="button">Claim host</button><button class="b7-btn b7-btn--secondary b7-btn--sm" type="button">Inspect</button></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATUS -->
+    <section id="status">
+      <span class="b7-overline">03 · Host status</span>
+      <h2 class="b7-h1">One plate per state</h2>
+      <p class="prose">A status is a small plate in the state's colour beside ink text. The text carries the meaning; the colour lets a rack of forty hosts be read at a glance. States are the ones the PhysicalHost and Beskar7Machine controllers report, written as the API writes them.</p>
+      <div class="b7-table-wrap">
+        <table class="b7-table">
+          <thead><tr><th>Status</th><th>Token</th><th>API states</th><th>Ink on fill</th></tr></thead>
+          <tbody>
+            <tr><td><span class="b7-status b7-tone-ready">Ready</span></td><td class="b7-mono">status-ready</td><td>Ready, Provisioned, Complete</td><td><span class="b7-badge b7-tone-ready">white</span></td></tr>
+            <tr><td><span class="b7-status b7-tone-progress" data-pulse>Inspecting</span></td><td class="b7-mono">status-progress</td><td>Enrolling, Inspecting, Deploying, Provisioning, Booting</td><td><span class="b7-badge b7-tone-progress">white</span></td></tr>
+            <tr><td><span class="b7-status b7-tone-claimed">InUse</span></td><td class="b7-mono">accent</td><td>InUse (claimed by a Beskar7Machine)</td><td><span class="b7-badge b7-tone-claimed">void</span></td></tr>
+            <tr><td><span class="b7-status b7-tone-idle">Available</span></td><td class="b7-mono">status-idle</td><td>Available</td><td><span class="b7-badge b7-tone-idle">void</span></td></tr>
+            <tr><td><span class="b7-status b7-tone-warning">Degraded</span></td><td class="b7-mono">status-warning</td><td>A condition False that is not terminal</td><td><span class="b7-badge b7-tone-warning">void</span></td></tr>
+            <tr><td><span class="b7-status b7-tone-error">Error</span></td><td class="b7-mono">status-error</td><td>Error, Failed, Timeout</td><td><span class="b7-badge b7-tone-error">white</span></td></tr>
+            <tr><td><span class="b7-status b7-tone-unknown">Unknown</span></td><td class="b7-mono">status-unknown</td><td>Unknown, or no state yet</td><td><span class="b7-badge b7-tone-unknown">void</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="prose">Warning yellow is lighter and yellower than forge amber, so a degraded host never reads as a claimed one. Progress is the only state that pulses, and it stops under reduced motion.</p>
+    </section>
+
+    <!-- TYPE -->
+    <section id="type">
+      <span class="b7-overline">04 · Type</span>
+      <h2 class="b7-h1">Archivo and DM Mono</h2>
+      <p class="prose">Archivo is a grotesque with a width axis. Headings run semi-expanded, like lettering stamped into a plate; body text stays at normal width for reading. DM Mono sets everything a machine wrote: resource names, MAC addresses, digests, YAML. Both are self-hosted under the SIL Open Font License, so the console and docs work with no outside font request. Text is never smaller than 12px.</p>
+      <div>
+        <div class="specimen"><span class="caption">display<br>72 / 680 / 115%</span><span class="b7-display">Bare metal, declared</span></div>
+        <div class="specimen"><span class="caption">h1<br>48 / 660 / 108%</span><span class="b7-h1">Provision a PhysicalHost</span></div>
+        <div class="specimen"><span class="caption">h2<br>34 / 640 / 108%</span><span class="b7-h2">Inspection report</span></div>
+        <div class="specimen"><span class="caption">h3<br>22 / 620 / 108%</span><span class="b7-h3">Redfish connection</span></div>
+        <div class="specimen"><span class="caption">body-lg<br>18 / 400</span><span class="b7-lead">Beskar7 powers the host on over Redfish, boots the inspector over iPXE, then writes a digest-pinned image to the target disk.</span></div>
+        <div class="specimen"><span class="caption">body<br>15 / 400</span><span style="color:var(--sub)">The host reports its CPUs, memory, disks and NICs back to the controller. A claim honours the Machine's failure domain and never reaches outside it.</span></div>
+        <div class="specimen"><span class="caption">label<br>13 / 620</span><span class="b7-label">Target disk</span></div>
+        <div class="specimen"><span class="caption">overline<br>mono 12 / 500</span><span class="b7-overline">Failure domain · rack-a</span></div>
+        <div class="specimen"><span class="caption">mono<br>13 / 400</span><span style="font-family:var(--font-mono);font-size:var(--text-mono)">b7://capi-system/bmh-r12-04 · sha256:9f2c…e41a</span></div>
+      </div>
+    </section>
+
+    <!-- SPACE -->
+    <section id="space">
+      <span class="b7-overline">05 · Space and shape</span>
+      <h2 class="b7-h1">A 4px grid, softened corners, no shadows</h2>
+      <p class="prose">Spacing steps are 4, 8, 12, 16, 24, 32, 48, 64 and 96px. Corners are softened, not round: 2px for tags and status, 3px by default, 6px for dialogs. Elevation is a tone step (canvas, surface, raised) plus a hairline. Nothing casts a shadow.</p>
+      <div class="scale" aria-label="Spacing scale">
+        <div style="width:4px;height:4px"></div><div style="width:8px;height:8px"></div><div style="width:12px;height:12px"></div><div style="width:16px;height:16px"></div><div style="width:24px;height:24px"></div><div style="width:32px;height:32px"></div><div style="width:48px;height:48px"></div><div style="width:64px;height:64px"></div><div style="width:96px;height:96px"></div>
+      </div>
+      <div class="row radii">
+        <div style="border-radius:var(--radius-sm)"></div><div style="border-radius:var(--radius-base)"></div><div style="border-radius:var(--radius-lg)"></div>
+      </div>
+      <p class="caption">radius-sm 2 · radius-base 3 · radius-lg 6</p>
+    </section>
+
+    <!-- COMPONENTS -->
+    <section id="components">
+      <span class="b7-overline">06 · Components</span>
+      <h2 class="b7-h1">The console kit</h2>
+      <p class="prose">Framework-free classes in <span class="b7-code">components.css</span>, prefixed <span class="b7-code">b7-</span>. They take every colour from the tokens, so they follow the theme with no extra code.</p>
+
+      <h3 class="b7-h3 sub-h">Buttons</h3>
+      <div class="row">
+        <button class="b7-btn b7-btn--primary" type="button">Claim host</button>
+        <button class="b7-btn b7-btn--secondary" type="button">Re-run inspection</button>
+        <button class="b7-btn b7-btn--ghost" type="button">View YAML</button>
+        <button class="b7-btn b7-btn--danger" type="button">Release host</button>
+        <button class="b7-btn b7-btn--primary" type="button" disabled>Claim host</button>
+      </div>
+
+      <h3 class="b7-h3 sub-h">Provisioning phases</h3>
+      <ol class="b7-phases">
+        <li class="b7-phase" data-state="done">Enrolling</li>
+        <li class="b7-phase" data-state="done">Inspecting</li>
+        <li class="b7-phase" data-state="current">Deploying</li>
+        <li class="b7-phase">Ready</li>
+      </ol>
+
+      <h3 class="b7-h3 sub-h">Hosts table</h3>
+      <div class="b7-table-wrap">
+        <table class="b7-table">
+          <thead><tr><th>Host</th><th>State</th><th>Zone</th><th>Machine</th><th>Power</th><th>Disks</th></tr></thead>
+          <tbody>
+            <tr><td class="b7-mono">bmh-r12-01</td><td><span class="b7-status b7-tone-ready">Ready</span></td><td>rack-a</td><td class="b7-mono">k3s-cp-0</td><td>On</td><td>2 × 960 GB</td></tr>
+            <tr><td class="b7-mono">bmh-r12-02</td><td><span class="b7-status b7-tone-progress" data-pulse>Deploying</span></td><td>rack-a</td><td class="b7-mono">k3s-md-7xq2c</td><td>On</td><td>1 × 1.92 TB</td></tr>
+            <tr><td class="b7-mono">bmh-r12-03</td><td><span class="b7-status b7-tone-idle">Available</span></td><td>rack-b</td><td>none</td><td>Off</td><td>2 × 480 GB</td></tr>
+            <tr><td class="b7-mono">bmh-r12-04</td><td><span class="b7-status b7-tone-error">Error</span></td><td>rack-b</td><td class="b7-mono">k3s-md-p9w4d</td><td>On</td><td>2 × 960 GB</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))">
+        <div class="stack">
+          <h3 class="b7-h3 sub-h">Host card</h3>
+          <div class="b7-card">
+            <div class="b7-card__head"><span class="b7-label">bmh-r12-02</span><span class="b7-status b7-tone-claimed">InUse</span></div>
+            <dl class="b7-kv">
+              <dt>Provider ID</dt><dd>b7://capi-system/bmh-r12-02</dd>
+              <dt>BMC</dt><dd>redfish+https://10.20.0.42</dd>
+              <dt>Boot MAC</dt><dd>3c:ec:ef:41:9a:10</dd>
+              <dt>Image</dt><dd>sha256:9f2c7d…e41a</dd>
+            </dl>
+          </div>
+        </div>
+        <div class="stack">
+          <h3 class="b7-h3 sub-h">Form</h3>
+          <div class="b7-card stack">
+            <label class="b7-field"><span class="b7-label">BMC address</span><input class="b7-input b7-input--mono" id="f-bmc" value="https://10.20.0.42"><span class="b7-field__hint">Redfish endpoint. Self-signed BMCs need a CA bundle Secret.</span></label>
+            <label class="b7-field"><span class="b7-label">Credentials Secret</span><input class="b7-input" id="f-secret" aria-invalid="true" value="bmc-r12"><span class="b7-field__error">Secret bmc-r12 has no password key. Add one and save again.</span></label>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="b7-h3 sub-h">Alerts</h3>
+      <div class="stack">
+        <div class="b7-alert b7-tone-progress"><span class="b7-alert__title">Inspection running</span><span class="b7-alert__body">The inspector booted on bmh-r12-02 and is collecting hardware details.</span></div>
+        <div class="b7-alert b7-tone-warning"><span class="b7-alert__title">BMC unreachable</span><span class="b7-alert__body">The last three power queries timed out. Beskar7 keeps retrying; the host is not marked failed.</span></div>
+        <div class="b7-alert b7-tone-error"><span class="b7-alert__title">BootstrapDataUnavailable</span><span class="b7-alert__body">The Machine's bootstrap Secret does not exist. Create it, then delete the Beskar7Machine to retry.</span></div>
+      </div>
+
+      <h3 class="b7-h3 sub-h">Tabs and terminal</h3>
+      <div class="b7-tabs" role="tablist"><button class="b7-tab" role="tab" aria-selected="true" type="button">Overview</button><button class="b7-tab" role="tab" aria-selected="false" type="button">Inspection</button><button class="b7-tab" role="tab" aria-selected="false" type="button">Conditions</button><button class="b7-tab" role="tab" aria-selected="false" type="button">Events</button></div>
+      <div class="b7-terminal">
+        <div class="b7-terminal__bar">capi-system · kubectl</div>
+<pre><span class="b7-prompt">$ </span>kubectl get physicalhosts -n capi-system
+NAME         STATE        ZONE     CONSUMER        AGE
+bmh-r12-01   Ready        rack-a   k3s-cp-0        14d
+bmh-r12-02   Deploying    rack-a   k3s-md-7xq2c    6m
+bmh-r12-03   Available    rack-b                   14d
+<span class="b7-comment"># bmh-r12-04: see .status.conditions for the terminal reason</span></pre>
+      </div>
+    </section>
+
+    <!-- VOICE -->
+    <section id="voice">
+      <span class="b7-overline">07 · Voice</span>
+      <h2 class="b7-h1">Plain, exact, calm</h2>
+      <p class="prose">Beskar7 is written for operators who run racks. Say what the system did and what to do next, in the words the API uses.</p>
+      <div class="rules">
+        <div class="rule"><span class="b7-label">Name things as the API does</span><p class="prose">PhysicalHost, Beskar7Machine, InUse, Provisioned. Do not translate a state into a friendlier word in one place and leave it raw in another.</p></div>
+        <div class="rule"><span class="b7-label">Errors say what and how</span><p class="prose">"Secret bmc-r12 has no password key. Add one and save again." Never "Something went wrong", never an apology.</p></div>
+        <div class="rule"><span class="b7-label">Buttons say what happens</span><p class="prose">Claim host, Release host, Re-run inspection. A toast confirms in the past tense: Host released.</p></div>
+        <div class="rule"><span class="b7-label">No wordplay on the name</span><p class="prose">Copy is about hosts, machines and clusters. No puns, slogans or lore built on the name.</p></div>
+      </div>
+    </section>
+  </main>
+</div>
+<script>
+  // Swatches read their values from tokens.css, so this page cannot drift from the tokens.
+  const css = getComputedStyle(document.documentElement);
+  const v = n => css.getPropertyValue('--' + n).trim().toUpperCase();
+  const brand = [
+    ['void', 'Void', 'The ground behind the mark. Dark code and deep bands.', 'plate-1'],
+    ['plate-1', 'Plate 1', 'Top plate. The light canvas and dark ink.', 'void'],
+    ['plate-2', 'Plate 2', 'Middle plate. Idle hosts.', 'void'],
+    ['plate-3', 'Plate 3', 'Bottom plate. Unknown state.', 'void'],
+    ['forge-light', 'Forge light', 'Hover on primary; dark-theme links.', 'void'],
+    ['forge', 'Forge', 'The accent. Primary action, focus, claimed.', 'void'],
+    ['forge-deep', 'Forge deep', 'Pressed state, focus ring on light.', 'void'],
+  ];
+  const sw = document.getElementById('brand-swatches');
+  for (const [tok, name, note, ink] of brand) {
+    const el = document.createElement('div');
+    el.className = 'swatch';
+    el.style.setProperty('--b7-c', `var(--${tok})`);
+    el.style.setProperty('--b7-c-ink', `var(--${ink})`);
+    el.innerHTML = `<div class="swatch__chip">${name}</div><div class="swatch__meta"><strong>--${tok}</strong><span>${v(tok)}</span><p>${note}</p></div>`;
+    sw.appendChild(el);
+  }
+  const ramp = document.getElementById('steel-ramp');
+  for (const step of ['50','100','200','300','400','500','600','700','800','850','900','925','950']) {
+    const d = document.createElement('div');
+    d.style.setProperty('--b7-c', `var(--steel-${step})`);
+    d.style.setProperty('--b7-c-ink', Number(step) >= 600 ? 'var(--plate-1)' : 'var(--void)');
+    d.title = `--steel-${step} ${v('steel-' + step)}`;
+    d.textContent = step;
+    ramp.appendChild(d);
+  }
+  // Theme toggle: an explicit choice on <html> wins over the system setting.
+  const root = document.documentElement, btn = document.getElementById('theme-toggle'), logo = document.getElementById('rail-logo');
+  const dark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  const sync = () => {
+    btn.textContent = dark() ? 'Light theme' : 'Dark theme';
+    logo.parentElement.querySelector('source').media = root.dataset.theme ? 'not all' : '(prefers-color-scheme: dark)';
+    logo.src = `assets/logos/beskar7-horizontal-color-${dark() ? 'dark' : 'light'}.svg`;
+  };
+  btn.addEventListener('click', () => { root.dataset.theme = dark() ? 'light' : 'dark'; sync(); });
+  sync();
+</script>
+</body>
+</html>

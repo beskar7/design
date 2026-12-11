@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beskar7 design</title>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="packages/design/tokens.css">
+<link rel="stylesheet" href="packages/design/src/styles/components.css">
+<style>
+  body { margin: 0; }
+  main { max-width: 44rem; margin: 0 auto; padding: var(--space-64) 16px; display: grid; gap: var(--space-24); }
+  ul { margin: 0; padding-left: 1.2em; display: grid; gap: var(--space-8); color: var(--sub); }
+  img { width: 220px; height: auto; }
+</style>
+</head>
+<body class="b7">
+<main>
+  <picture>
+    <source srcset="assets/logos/beskar7-horizontal-color-dark.svg" media="(prefers-color-scheme: dark)">
+    <img src="assets/logos/beskar7-horizontal-color-light.svg" alt="Beskar7">
+  </picture>
+  <h1 class="b7-h1">Beskar7 design system</h1>
+  <ul>
+    <li><a href="Beskar7%20-%20Foundations.html">Foundations</a>: logo, colour, host status, type, space, components, voice</li>
+    <li><a href="docs/brand-book.md">Brand book</a></li>
+    <li><a href="packages/design/tokens.json">tokens.json</a>, the source of truth</li>
+  </ul>
+</main>
+</body>
+</html>

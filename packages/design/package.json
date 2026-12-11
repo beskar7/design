@@ -1,0 +1,22 @@
+{
+  "name": "@beskar7/design",
+  "version": "0.1.0",
+  "description": "Beskar7 design tokens and framework-free component styles.",
+  "license": "Apache-2.0",
+  "private": true,
+  "repository": { "type": "git", "url": "git+https://github.com/beskar7/design.git", "directory": "packages/design" },
+  "files": ["tokens.json", "tokens.css", "tailwind.css", "src/tokens/resolved.json", "src/styles/components.css"],
+  "exports": {
+    "./tokens.css": "./tokens.css",
+    "./tailwind.css": "./tailwind.css",
+    "./components.css": "./src/styles/components.css",
+    "./tokens.json": "./tokens.json",
+    "./resolved.json": "./src/tokens/resolved.json"
+  },
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "check": "node scripts/check.cjs",
+    "contrast": "node scripts/check.cjs --report"
+  },
+  "engines": { "node": ">=20" }
+}
