@@ -22,9 +22,9 @@ for (const name of ["tokens.css", "tailwind.css"]) {
 }
 copyFileSync(resolve(root, "src/styles/components.css"), resolve(dist, "components.css"));
 // fonts.css sits beside the font files in src/assets/fonts; in dist it sits at the top, so its urls gain the folder.
-const fonts = readFileSync(resolve(root, "src/assets/fonts/fonts.css"), "utf8").replaceAll(
-  "url('./",
-  "url('./assets/fonts/",
+const fonts = readFileSync(resolve(root, "src/assets/fonts/fonts.css"), "utf8").replace(
+  /url\((["']?)\.\//g,
+  "url($1./assets/fonts/",
 );
 writeFileSync(resolve(dist, "fonts.css"), fonts);
 cpSync(resolve(root, "src/assets"), resolve(dist, "assets"), { recursive: true });

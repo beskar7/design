@@ -74,20 +74,20 @@
 }
 .b7-code {
   font-family: var(--font-mono);
-  font-size: 0.92em;
+  font-size: max(0.92em, var(--text-min));
   padding: 1px 5px;
   border-radius: var(--radius-sm);
   background: var(--raised);
   color: var(--ink);
 }
-.b7 a,
+.b7 a:not(.b7-btn),
 .b7-link {
   color: var(--link);
   text-decoration: underline;
   text-underline-offset: 3px;
   text-decoration-thickness: 1px;
 }
-.b7 a:hover,
+.b7 a:not(.b7-btn):hover,
 .b7-link:hover {
   text-decoration-thickness: 2px;
 }
