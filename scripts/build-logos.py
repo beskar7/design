@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes the Beskar7 logo SVGs in assets/logos/ from the geometry below.
+"""Writes the Beskar7 logo SVGs in packages/design/src/assets/logos/ from the geometry below.
 
 The mark is an isometric stack of three beskar plates: a top plate (a rhombus
 with a channel cut from its lower-left edge up to a level ceiling) over two
@@ -112,7 +112,7 @@ def wordmark():
     from fontTools.pens.transformPen import TransformPen
     from fontTools.pens.boundsPen import BoundsPen
 
-    font = TTFont(ROOT / "assets/fonts/Archivo-latin.woff2")
+    font = TTFont(ROOT / "packages/design/src/assets/fonts/Archivo-latin.woff2")
     font = instancer.instantiateVariableFont(font, {"wght": 640, "wdth": 112})
     cmap, glyphs = font.getBestCmap(), font.getGlyphSet()
     upm = font["head"].unitsPerEm
@@ -153,7 +153,7 @@ WAYS = {
 
 
 def main():
-    out = ROOT / "assets/logos"
+    out = ROOT / "packages/design/src/assets/logos"
     out.mkdir(parents=True, exist_ok=True)
     words, advance, cap, (_, ymin, _, ymax) = wordmark()
     for way, c in WAYS.items():
@@ -183,7 +183,7 @@ def main():
         body += f'<path fill="{c["text"]}" transform="translate(0 {s_mark_h + s_gap + ymax:.1f})" d="{words}"/>'
         (out / f"beskar7-stacked-{way}.svg").write_text(
             svg(f"0 0 {advance:.0f} {s_total_h:.0f}", body, "Beskar7"))
-    print(f"wrote {len(list(out.glob('*.svg')))} logos to assets/logos/")
+    print(f"wrote {len(list(out.glob('*.svg')))} logos to packages/design/src/assets/logos/")
 
 
 if __name__ == "__main__":
