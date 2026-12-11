@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beskar7 Docs</title>
+<link rel="stylesheet" href="packages/design/src/assets/fonts/fonts.css">
+<link rel="stylesheet" href="packages/design/tokens.css">
+<link rel="stylesheet" href="packages/design/src/styles/components.css">
+<style>
+  /* Docs landing: a sticky top bar, a section sidebar, one reading column. The sidebar folds into the top on phones. */
+  html, body { margin: 0; }
+  body { background: var(--bg); }
+  * { box-sizing: border-box; }
+  /* .b7-code is 0.92em; inside 13px label text that is under the 12px floor. */
+  .b7-code { font-size: max(0.92em, var(--text-min)); }
+  /* components.css styles every .b7 a as a link; navigation and cards are not prose links. */
+  .b7 .brand, .b7 .side a, .b7 a.crd, .b7 .next a { text-decoration: none; color: var(--ink); }
+  .b7 .side a { color: var(--sub); }
+  .b7 .brand { color: var(--muted); }
+  .top { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .top-in { max-width: var(--page-max); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: var(--space-16); height: 60px; padding: 0 max(16px, var(--space-32)); }
+  .brand { display: flex; align-items: center; gap: var(--space-12); text-decoration: none; color: var(--muted); }
+  .brand img { height: 24px; width: auto; display: block; }
+  .brand span { font-family: var(--font-mono); font-size: var(--text-min); padding-left: var(--space-12); border-left: 1px solid var(--line); }
+  .top-actions { display: flex; align-items: center; gap: var(--space-12); }
+  .search { width: 220px; height: 32px; font-size: var(--text-label); }
+
+  .shell { display: grid; grid-template-columns: 248px minmax(0, 1fr); max-width: var(--page-max); margin: 0 auto; }
+  .side { position: sticky; top: 60px; align-self: start; max-height: calc(100vh - 60px); overflow-y: auto; padding: var(--space-32) var(--space-24); border-right: 1px solid var(--line); display: grid; gap: var(--space-24); }
+  .side h2 { margin: 0 0 var(--space-8); }
+  .side ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+  .side a { display: block; padding: var(--space-4) var(--space-8); border-radius: var(--radius-base); color: var(--sub); text-decoration: none; font-size: var(--text-label); }
+  .b7 .side a:hover { background: var(--hover); color: var(--ink); }
+  .b7 .side a[aria-current="page"] { background: var(--accent-soft); color: var(--ink); font-weight: var(--font-weight-semibold); }
+
+  main { padding: var(--space-48) max(16px, var(--space-48)) var(--space-96); display: grid; gap: var(--space-64); min-width: 0; }
+  .crumbs { font-family: var(--font-mono); font-size: var(--text-min); color: var(--muted); }
+  .intro { display: grid; gap: var(--space-16); max-width: 46rem; }
+  .intro p { margin: 0; }
+  section { display: grid; gap: var(--space-24); min-width: 0; }
+  .prose { margin: 0; color: var(--sub); max-width: 44rem; }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-32); counter-reset: b7-step; }
+  .steps > li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: var(--space-16); counter-increment: b7-step; }
+  .steps > li::before { content: counter(b7-step); width: 28px; height: 28px; display: grid; place-items: center; border-radius: var(--radius-base); background: var(--raised); font-family: var(--font-mono); font-size: var(--text-label); color: var(--ink); }
+  .steps .body { display: grid; gap: var(--space-12); min-width: 0; }
+  .steps h3 { margin: 0; }
+  .grid { display: grid; gap: var(--space-16); grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+  .crd { display: grid; gap: var(--space-12); align-content: start; text-decoration: none; color: inherit; }
+  .crd:hover { border-color: var(--line-strong); }
+  .crd h3 { margin: 0; font-family: var(--font-mono); font-size: var(--text-body-lg); font-weight: var(--font-weight-medium); }
+  .crd p { margin: 0; color: var(--sub); font-size: var(--text-label); }
+  .crd .b7-kv { font-size: var(--text-min); }
+  .tags { display: flex; flex-wrap: wrap; gap: var(--space-8); }
+  .next { display: grid; gap: var(--space-8); grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); }
+  .next a { display: grid; gap: var(--space-4); padding: var(--space-16); border: 1px solid var(--line); border-radius: var(--radius-base); background: var(--surface); text-decoration: none; color: var(--ink); }
+  .next a:hover { border-color: var(--accent-line); }
+  .next span { color: var(--sub); font-size: var(--text-label); }
+  .meta { color: var(--muted); font-size: var(--text-min); font-family: var(--font-mono); border-top: 1px solid var(--line); padding-top: var(--space-16); }
+
+  @media (max-width: 900px) {
+    .shell { grid-template-columns: minmax(0, 1fr); }
+    .side { position: static; max-height: none; border-right: 0; border-bottom: 1px solid var(--line); padding: var(--space-16); grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); }
+    .search { display: none; }
+    main { padding: var(--space-32) 16px var(--space-64); }
+  }
+  @media (max-width: 480px) {
+    .brand span { display: none; }
+    .b7-h1 { font-size: var(--text-h2); }
+    .steps > li { grid-template-columns: minmax(0, 1fr); gap: var(--space-8); }
+  }
+</style>
+</head>
+<body class="b7">
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="Beskar7%20-%20Homepage.html"><img data-b7-logo="horizontal" src="packages/design/src/assets/logos/beskar7-horizontal-color-light.svg" alt="Beskar7"><span>docs · v0.13.0</span></a>
+    <div class="top-actions">
+      <input class="b7-input search" type="search" placeholder="Search the docs" aria-label="Search the docs">
+      <button class="b7-btn b7-btn--secondary b7-btn--sm" type="button" data-b7-theme-toggle>Dark theme</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="side" aria-label="Documentation">
+    <div><h2 class="b7-overline">Start</h2><ul>
+      <li><a href="#" aria-current="page">Overview</a></li>
+      <li><a href="#quick-start">Quick start</a></li>
+      <li><a href="#">Installation</a></li>
+      <li><a href="#">iPXE setup</a></li>
+      <li><a href="#">Building a target image</a></li>
+    </ul></div>
+    <div><h2 class="b7-overline">Reference</h2><ul>
+      <li><a href="#crds">PhysicalHost</a></li>
+      <li><a href="#crds">Beskar7Machine</a></li>
+      <li><a href="#crds">Beskar7MachineTemplate</a></li>
+      <li><a href="#crds">Beskar7Cluster</a></li>
+      <li><a href="#crds">Beskar7ClusterTemplate</a></li>
+      <li><a href="#">Inspector contract</a></li>
+      <li><a href="#">Metrics</a></li>
+    </ul></div>
+    <div><h2 class="b7-overline">Operate</h2><ul>
+      <li><a href="#">State management</a></li>
+      <li><a href="#">Upgrading</a></li>
+      <li><a href="#">Troubleshooting</a></li>
+      <li><a href="#">Hardware compatibility</a></li>
+    </ul></div>
+  </aside>
+
+  <main>
+    <header class="intro">
+      <span class="crumbs">Docs / Overview</span>
+      <h1 class="b7-h1">Beskar7 documentation</h1>
+      <p class="b7-lead">Beskar7 is a Cluster API infrastructure provider for bare-metal hosts. It controls power and boot over Redfish, boots an inspector with iPXE, and writes a digest-pinned whole-disk image to the host.</p>
+    </header>
+
+    <div class="b7-alert b7-tone-warning">
+      <span class="b7-alert__title">Pre-1.0</span>
+      <span class="b7-alert__body">The v1beta2 API changes additively only, but a minor release can change behaviour an operator sees. Read the upgrade notes before every upgrade.</span>
+    </div>
+
+    <section id="quick-start">
+      <span class="b7-overline">Quick start</span>
+      <h2 class="b7-h2">Provision your first host</h2>
+      <p class="prose">You need a management cluster with Cluster API v1.11 or later, a provisioning network with DHCP and iPXE, and an HTTP server that serves the beskar7-inspector kernel and initrd and your OS image.</p>
+      <ol class="steps">
+        <li><div class="body">
+          <h3 class="b7-h3">Install the provider</h3>
+          <p class="prose">Declare Beskar7 in ~/.cluster-api/clusterctl.yaml, then initialise the management cluster.</p>
+          <div class="b7-terminal"><div class="b7-terminal__bar">clusterctl</div>
+<pre><span class="b7-prompt">$ </span>clusterctl init --infrastructure beskar7</pre></div>
+        </div></li>
+        <li><div class="body">
+          <h3 class="b7-h3">Enrol a host</h3>
+          <p class="prose">One PhysicalHost per server. The credentials Secret holds the BMC username and password and must list the BMC address in its <span class="b7-code">bmc-addresses</span> annotation.</p>
+          <div class="b7-terminal"><div class="b7-terminal__bar">bmh-r12-04.yaml</div>
+<pre>apiVersion: infrastructure.cluster.x-k8s.io/v1beta2
+kind: PhysicalHost
+metadata:
+  name: bmh-r12-04
+  namespace: capi-system
+  labels:
+    topology.kubernetes.io/zone: rack-b
+spec:
+  redfishConnection:
+    address: https://10.20.0.42
+    credentialsSecretRef: bmc-r12-04
+    caBundleSecretRef: bmc-ca-bundle</pre></div>
+        </div></li>
+        <li><div class="body">
+          <h3 class="b7-h3">Describe the machine</h3>
+          <p class="prose">A Beskar7MachineTemplate names the inspector, the whole-disk image and its digest. The inspector refuses to write the disk when the bytes do not match.</p>
+          <div class="b7-terminal"><div class="b7-terminal__bar">k3s-workers.yaml</div>
+<pre>apiVersion: infrastructure.cluster.x-k8s.io/v1beta2
+kind: Beskar7MachineTemplate
+metadata:
+  name: k3s-workers
+  namespace: capi-system
+spec:
+  template:
+    spec:
+      inspectionImageURL: http://10.20.0.10/beskar7-inspector
+      targetImageURL: http://10.20.0.10/images/kairos-k3s.raw
+      targetImageDigest: sha256:9f2c7d41…e41a
+      hardwareRequirements:
+        minCPUCores: 8
+        minMemoryGB: 32</pre></div>
+        </div></li>
+        <li><div class="body">
+          <h3 class="b7-h3">Watch it provision</h3>
+          <p class="prose">Scale a MachineDeployment that references the template. A Beskar7Machine claims an Available host and walks it to Ready.</p>
+          <div class="b7-terminal"><div class="b7-terminal__bar">kubectl</div>
+<pre><span class="b7-prompt">$ </span>kubectl get beskar7machines -n capi-system
+NAME                CLUSTER   MACHINE             PHASE          AGE
+k3s-md-7xq2c-b7m4   k3s       k3s-md-7xq2c-x8k2   Provisioning   6m</pre></div>
+        </div></li>
+      </ol>
+      <div class="b7-alert b7-tone-progress">
+        <span class="b7-alert__title">Self-signed BMCs</span>
+        <span class="b7-alert__body">Set caBundleSecretRef instead of insecureSkipVerify, and name the CA Secret in the credentials Secret's bmc-ca-secret annotation. Beskar7 never skips TLS verification by default.</span>
+      </div>
+    </section>
+
+    <section id="crds">
+      <span class="b7-overline">Reference</span>
+      <h2 class="b7-h2">Five custom resources</h2>
+      <p class="prose">All five are in <span class="b7-code">infrastructure.cluster.x-k8s.io/v1beta2</span>, the only served version.</p>
+      <div class="grid">
+        <a class="b7-card crd" href="#">
+          <h3>PhysicalHost</h3>
+          <p>The inventory record for one server: its BMC connection, observed power state and inspection report. Not owned by a cluster.</p>
+          <dl class="b7-kv"><dt>Spec</dt><dd>redfishConnection, consumerRef</dd><dt>Status</dt><dd>state, observedPowerState, inspectionReport</dd></dl>
+          <div class="tags"><span class="b7-status b7-tone-idle">Available</span><span class="b7-status b7-tone-claimed">InUse</span><span class="b7-status b7-tone-ready">Ready</span></div>
+        </a>
+        <a class="b7-card crd" href="#">
+          <h3>Beskar7Machine</h3>
+          <p>The infrastructure machine. Claims a host, drives inspection and the image write, and sets the providerID when the host is Ready.</p>
+          <dl class="b7-kv"><dt>Spec</dt><dd>targetImageURL, targetImageDigest, targetDisk, hardwareRequirements, hostSelector</dd><dt>Status</dt><dd>phase, initialization.provisioned</dd></dl>
+          <div class="tags"><span class="b7-status b7-tone-progress">Provisioning</span><span class="b7-status b7-tone-ready">Provisioned</span><span class="b7-status b7-tone-error">Failed</span></div>
+        </a>
+        <a class="b7-card crd" href="#">
+          <h3>Beskar7MachineTemplate</h3>
+          <p>The Beskar7Machine spec that KubeadmControlPlane and MachineDeployments stamp out. Survives clusterctl move.</p>
+          <dl class="b7-kv"><dt>Spec</dt><dd>template.spec</dd></dl>
+        </a>
+        <a class="b7-card crd" href="#">
+          <h3>Beskar7Cluster</h3>
+          <p>The infrastructure cluster. Holds the control-plane endpoint and publishes failure domains from the hosts' zone labels.</p>
+          <dl class="b7-kv"><dt>Spec</dt><dd>controlPlaneEndpoint</dd><dt>Status</dt><dd>failureDomains, initialization.provisioned</dd></dl>
+        </a>
+        <a class="b7-card crd" href="#">
+          <h3>Beskar7ClusterTemplate</h3>
+          <p>A Beskar7Cluster spec referenced by a ClusterClass for topology-managed clusters. It has no controller of its own.</p>
+          <dl class="b7-kv"><dt>Spec</dt><dd>template.spec</dd></dl>
+        </a>
+      </div>
+      <div class="b7-alert b7-tone-error">
+        <span class="b7-alert__title">Never claim outside a failure domain</span>
+        <span class="b7-alert__body">When a Machine names a failureDomain and no Available host carries that zone label, the Beskar7Machine waits with NoMatchingPhysicalHost. Label more hosts in that zone to let it proceed.</span>
+      </div>
+    </section>
+
+    <section>
+      <span class="b7-overline">Next</span>
+      <div class="next">
+        <a href="#"><strong>iPXE setup</strong><span>DHCP, the boot server and the inspector files.</span></a>
+        <a href="#"><strong>Inspector contract</strong><span>The callback API between the controller and the inspector.</span></a>
+        <a href="#"><strong>Troubleshooting</strong><span>Hosts stuck in Inspecting, Deploying or Error.</span></a>
+      </div>
+    </section>
+
+    <p class="meta">Edit this page on GitHub · Applies to v0.13.0</p>
+  </main>
+</div>
+
+<script>
+  // Theme toggle: an explicit choice on <html> wins over the system setting; logos follow the theme.
+  (() => {
+    const root = document.documentElement, mq = matchMedia('(prefers-color-scheme: dark)');
+    const dark = () => root.dataset.theme ? root.dataset.theme === 'dark' : mq.matches;
+    const sync = () => {
+      for (const b of document.querySelectorAll('[data-b7-theme-toggle]')) b.textContent = dark() ? 'Light theme' : 'Dark theme';
+      for (const img of document.querySelectorAll('img[data-b7-logo]')) img.src = `packages/design/src/assets/logos/beskar7-${img.dataset.b7Logo}-color-${dark() ? 'dark' : 'light'}.svg`;
+    };
+    document.addEventListener('click', e => { if (e.target.closest('[data-b7-theme-toggle]')) { root.dataset.theme = dark() ? 'light' : 'dark'; sync(); } });
+    mq.addEventListener('change', sync);
+    sync();
+  })();
+</script>
+</body>
+</html>

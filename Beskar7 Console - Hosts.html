@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beskar7 Console Hosts</title>
+<link rel="stylesheet" href="packages/design/src/assets/fonts/fonts.css">
+<link rel="stylesheet" href="packages/design/tokens.css">
+<link rel="stylesheet" href="packages/design/src/styles/components.css">
+<style>
+  /* Console proposal: a sidebar on the side ground, a toolbar, stat tiles, then the table. */
+  html, body { margin: 0; }
+  body { background: var(--bg); }
+  * { box-sizing: border-box; }
+  .app { display: grid; grid-template-columns: 232px minmax(0, 1fr); min-height: 100vh; }
+  .side { background: var(--side); border-right: 1px solid var(--line); padding: var(--space-24) var(--space-16); display: flex; flex-direction: column; gap: var(--space-24); }
+  .side img { width: 128px; height: auto; display: block; margin-left: var(--space-8); }
+  .side nav { display: grid; gap: 2px; }
+  .b7 .side nav a { display: flex; justify-content: space-between; align-items: center; gap: var(--space-8); padding: var(--space-8); border-radius: var(--radius-base); color: var(--sub); text-decoration: none; font-size: var(--text-label); }
+  .b7 .side nav a:hover { background: var(--hover); color: var(--ink); }
+  .b7 .side nav a[aria-current="page"] { background: var(--accent-soft); color: var(--ink); font-weight: var(--font-weight-semibold); }
+  .side nav span { font-family: var(--font-mono); font-size: var(--text-min); color: var(--muted); }
+  .side .ctx { margin-top: auto; display: grid; gap: var(--space-8); }
+  .note { font-size: var(--text-min); color: var(--muted); line-height: 1.5; margin: 0; }
+
+  main { padding: var(--space-32); display: grid; gap: var(--space-24); align-content: start; min-width: 0; }
+  .head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-16); }
+  .head-copy { display: grid; gap: var(--space-4); }
+  .head-copy p { margin: 0; color: var(--sub); font-size: var(--text-label); }
+  .row { display: flex; flex-wrap: wrap; gap: var(--space-8); align-items: center; }
+
+  .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-16); }
+  .tile { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-base); padding: var(--space-16) var(--space-24); display: grid; gap: var(--space-4); }
+  .tile strong { font-size: var(--text-h2); font-weight: var(--text-h2-weight); font-stretch: var(--text-h2-stretch); line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .tile small { color: var(--muted); font-size: var(--text-min); }
+
+  .filters { display: flex; flex-wrap: wrap; gap: var(--space-12); align-items: end; }
+  .filters .b7-field { min-width: 160px; }
+  .filters .grow { flex: 1 1 240px; }
+  .bulk { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-12); padding: var(--space-8) var(--space-16); background: var(--surface); border: 1px solid var(--accent-line); border-radius: var(--radius-base); font-size: var(--text-label); }
+  .b7-table td, .b7-table th { white-space: nowrap; }
+  .b7-table input { width: 16px; height: 16px; margin: 0; accent-color: var(--accent); }
+  .b7-table tr[aria-selected="true"] td { background: var(--accent-soft); }
+  .b7-table a { color: var(--ink); }
+  .dim { color: var(--muted); }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-12); color: var(--muted); font-size: var(--text-min); }
+
+  @media (max-width: 1080px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 820px) {
+    .app { grid-template-columns: minmax(0, 1fr); }
+    .side { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; padding: var(--space-12) 16px; border-right: 0; border-bottom: 1px solid var(--line); }
+    .side img { width: 110px; margin: 0; }
+    .side nav { display: none; }
+    .side .ctx { margin: 0; display: flex; align-items: center; }
+    .side .ctx .note { display: none; }
+    main { padding: var(--space-24) 16px; }
+    .b7-h1 { font-size: var(--text-h2); }
+  }
+</style>
+</head>
+<body class="b7">
+<div class="app">
+  <aside class="side">
+    <img data-b7-logo="horizontal" src="packages/design/src/assets/logos/beskar7-horizontal-color-light.svg" alt="Beskar7">
+    <nav aria-label="Console">
+      <a href="#" aria-current="page">PhysicalHosts <span>12</span></a>
+      <a href="#">Beskar7Machines <span>7</span></a>
+      <a href="#">Beskar7Clusters <span>2</span></a>
+      <a href="#">Templates <span>3</span></a>
+    </nav>
+    <div class="ctx">
+      <p class="note">Proposal. Beskar7 has no console today; this screen shows how one would use the design system. Everything here maps to fields kubectl already shows.</p>
+      <button class="b7-btn b7-btn--secondary b7-btn--sm" type="button" data-b7-theme-toggle>Dark theme</button>
+    </div>
+  </aside>
+
+  <main>
+    <div class="head">
+      <div class="head-copy">
+        <span class="b7-overline">capi-system · mgmt-1</span>
+        <h1 class="b7-h1">PhysicalHosts</h1>
+        <p>Every server enrolled in this namespace, with the state the controller last reported.</p>
+      </div>
+      <div class="row">
+        <button class="b7-btn b7-btn--secondary" type="button">View YAML</button>
+        <button class="b7-btn b7-btn--primary" type="button">Enrol host</button>
+      </div>
+    </div>
+
+    <div class="tiles">
+      <div class="tile"><span class="b7-label">Hosts</span><strong>12</strong><small>3 zones</small></div>
+      <div class="tile"><span class="b7-status b7-tone-ready">Ready</span><strong>5</strong><small>provisioned and booted</small></div>
+      <div class="tile"><span class="b7-label">Claimed</span><strong>7</strong><small>spec.consumerRef set</small></div>
+      <div class="tile"><span class="b7-status b7-tone-error">Error</span><strong>1</strong><small>needs attention</small></div>
+    </div>
+
+    <div class="filters" role="search">
+      <label class="b7-field grow"><span class="b7-label">Search</span><input class="b7-input b7-input--mono" type="search" placeholder="Name, MAC or serial"></label>
+      <label class="b7-field"><span class="b7-label">Zone</span><select class="b7-select"><option>All zones</option><option>rack-a</option><option>rack-b</option><option>rack-c</option></select></label>
+      <label class="b7-field"><span class="b7-label">State</span><select class="b7-select"><option>All states</option><option>Available</option><option>InUse</option><option>Inspecting</option><option>Deploying</option><option>Ready</option><option>Error</option></select></label>
+    </div>
+
+    <div class="bulk" role="region" aria-label="Bulk actions">
+      <span><strong>2 hosts selected</strong> · bmh-r12-03, bmh-r14-01</span>
+      <div class="row">
+        <button class="b7-btn b7-btn--secondary b7-btn--sm" type="button">Add zone label</button>
+        <button class="b7-btn b7-btn--secondary b7-btn--sm" type="button">Pause reconciliation</button>
+        <button class="b7-btn b7-btn--ghost b7-btn--sm" type="button">Clear selection</button>
+      </div>
+    </div>
+
+    <div class="b7-table-wrap">
+      <table class="b7-table">
+        <thead><tr><th><input type="checkbox" aria-label="Select all hosts"></th><th>Host</th><th>State</th><th>Zone</th><th>Consumer</th><th>Power</th><th>CPUs</th><th>Memory</th><th>BMC</th><th>Age</th></tr></thead>
+        <tbody>
+          <tr><td><input type="checkbox" aria-label="Select bmh-r12-01"></td><td class="b7-mono"><a href="Beskar7%20Console%20-%20Host%20Detail.html">bmh-r12-01</a></td><td><span class="b7-status b7-tone-ready">Ready</span></td><td>rack-a</td><td class="b7-mono">k3s-cp-0</td><td>On</td><td>32</td><td>256 GB</td><td class="b7-mono">10.20.0.31</td><td>41d</td></tr>
+          <tr><td><input type="checkbox" aria-label="Select bmh-r12-02"></td><td class="b7-mono"><a href="Beskar7%20Console%20-%20Host%20Detail.html">bmh-r12-02</a></td><td><span class="b7-status b7-tone-progress" data-pulse>Deploying</span></td><td>rack-a</td><td class="b7-mono">k3s-md-7xq2c</td><td>On</td><td>32</td><td>256 GB</td><td class="b7-mono">10.20.0.32</td><td>41d</td></tr>
+          <tr aria-selected="true"><td><input type="checkbox" checked aria-label="Select bmh-r12-03"></td><td class="b7-mono"><a href="Beskar7%20Console%20-%20Host%20Detail.html">bmh-r12-03</a></td><td><span class="b7-status b7-tone-idle">Available</span></td><td>rack-b</td><td class="dim">none</td><td>Off</td><td>24</td><td>192 GB</td><td class="b7-mono">10.20.0.41</td><td>41d</td></tr>
+          <tr><td><input type="checkbox" aria-label="Select bmh-r12-04"></td><td class="b7-mono"><a href="Beskar7%20Console%20-%20Host%20Detail.html">bmh-r12-04</a></td><td><span class="b7-status b7-tone-ready">Ready</span></td><td>rack-b</td><td class="b7-mono">k3s-md-p9w4d</td><td>On</td><td>24</td><td>192 GB</td><td class="b7-mono">10.20.0.42</td><td>41d</td></tr>
+          <tr><td><input type="checkbox" aria-label="Select bmh-r12-05"></td><td class="b7-mono"><a href="Beskar7%20Console%20-%20Host%20Detail.html">bmh-r12-05</a></td><td><span class="b7-status b7-tone-error">Error</span></td><td>rack-b</td><td class="b7-mono">k3s-md-r2v8n</td><td>On</td><td>24</td><td>192 GB</td><td class="b7-mono">10.20.0.43</td><td>41d</td></tr>
+          <tr><td><input type="checkbox" aria-label="Select bmh-r13-01"></td><td class="b7-mono"><a href="Beskar7%20Console%20-%20Host%20Detail.html">bmh-r13-01</a></td><td><span class="b7-status b7-tone-progress" data-pulse>Inspecting</span></td><td>rack-c</td><td class="b7-mono">k3s-cp-1</td><td>On</td><td class="dim">pending</td><td class="dim">pending</td><td class="b7-mono">10.20.0.51</td><td>9d</td></tr>
+          <tr><td><input type="checkbox" aria-label="Select bmh-r13-02"></td><td class="b7-mono"><a href="Beskar7%20Console%20-%20Host%20Detail.html">bmh-r13-02</a></td><td><span class="b7-status b7-tone-claimed">InUse</span></td><td>rack-c</td><td class="b7-mono">k3s-cp-2</td><td>On</td><td class="dim">pending</td><td class="dim">pending</td><td class="b7-mono">10.20.0.52</td><td>9d</td></tr>
+          <tr aria-selected="true"><td><input type="checkbox" checked aria-label="Select bmh-r14-01"></td><td class="b7-mono"><a href="Beskar7%20Console%20-%20Host%20Detail.html">bmh-r14-01</a></td><td><span class="b7-status b7-tone-idle">Available</span></td><td class="dim">no zone</td><td class="dim">none</td><td>Off</td><td>16</td><td>128 GB</td><td class="b7-mono">10.20.0.61</td><td>2d</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="foot"><span>Showing 8 of 12 hosts</span><span>Updated from the API server 4s ago</span></div>
+  </main>
+</div>
+
+<script>
+  // Theme toggle: an explicit choice on <html> wins over the system setting; logos follow the theme.
+  (() => {
+    const root = document.documentElement, mq = matchMedia('(prefers-color-scheme: dark)');
+    const dark = () => root.dataset.theme ? root.dataset.theme === 'dark' : mq.matches;
+    const sync = () => {
+      for (const b of document.querySelectorAll('[data-b7-theme-toggle]')) b.textContent = dark() ? 'Light theme' : 'Dark theme';
+      for (const img of document.querySelectorAll('img[data-b7-logo]')) img.src = `packages/design/src/assets/logos/beskar7-${img.dataset.b7Logo}-color-${dark() ? 'dark' : 'light'}.svg`;
+    };
+    document.addEventListener('click', e => { if (e.target.closest('[data-b7-theme-toggle]')) { root.dataset.theme = dark() ? 'light' : 'dark'; sync(); } });
+    mq.addEventListener('change', sync);
+    sync();
+  })();
+</script>
+</body>
+</html>

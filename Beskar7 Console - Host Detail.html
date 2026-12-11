@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beskar7 Console Host Detail</title>
+<link rel="stylesheet" href="packages/design/src/assets/fonts/fonts.css">
+<link rel="stylesheet" href="packages/design/tokens.css">
+<link rel="stylesheet" href="packages/design/src/styles/components.css">
+<style>
+  /* Console proposal, one PhysicalHost. Same shell as the Hosts screen. */
+  html, body { margin: 0; }
+  body { background: var(--bg); }
+  * { box-sizing: border-box; }
+  /* .b7-code is 0.92em; inside 13px label text that is under the 12px floor. */
+  .b7-code { font-size: max(0.92em, var(--text-min)); }
+  .app { display: grid; grid-template-columns: 232px minmax(0, 1fr); min-height: 100vh; }
+  .side { background: var(--side); border-right: 1px solid var(--line); padding: var(--space-24) var(--space-16); display: flex; flex-direction: column; gap: var(--space-24); }
+  .side img { width: 128px; height: auto; display: block; margin-left: var(--space-8); }
+  .side nav { display: grid; gap: 2px; }
+  .b7 .side nav a { display: flex; justify-content: space-between; align-items: center; gap: var(--space-8); padding: var(--space-8); border-radius: var(--radius-base); color: var(--sub); text-decoration: none; font-size: var(--text-label); }
+  .b7 .side nav a:hover { background: var(--hover); color: var(--ink); }
+  .b7 .side nav a[aria-current="page"] { background: var(--accent-soft); color: var(--ink); font-weight: var(--font-weight-semibold); }
+  .side nav span { font-family: var(--font-mono); font-size: var(--text-min); color: var(--muted); }
+  .side .ctx { margin-top: auto; display: grid; gap: var(--space-8); }
+  .note { font-size: var(--text-min); color: var(--muted); line-height: 1.5; margin: 0; }
+
+  main { padding: var(--space-32); display: grid; gap: var(--space-24); align-content: start; min-width: 0; }
+  .crumbs { font-family: var(--font-mono); font-size: var(--text-min); color: var(--muted); }
+  .crumbs a { color: var(--muted); }
+  .head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-16); }
+  .title { display: grid; gap: var(--space-8); }
+  .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-16); }
+  .title h1 { font-family: var(--font-mono); font-weight: var(--font-weight-medium); letter-spacing: 0; font-stretch: 100%; }
+  .title p { margin: 0; color: var(--sub); font-size: var(--text-label); }
+  .row { display: flex; flex-wrap: wrap; gap: var(--space-8); align-items: center; }
+  .cols { display: grid; gap: var(--space-16); grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); align-items: start; }
+  .stack { display: grid; gap: var(--space-16); min-width: 0; }
+  .b7-card { min-width: 0; }
+  .b7-card h2 { margin: 0; }
+  .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-16); }
+  .fact { background: var(--inner); border-radius: var(--radius-base); padding: var(--space-12) var(--space-16); display: grid; gap: 2px; }
+  .fact strong { font-size: var(--text-h3); font-weight: var(--text-h3-weight); font-stretch: var(--text-h3-stretch); font-variant-numeric: tabular-nums; }
+  .fact small { color: var(--muted); font-size: var(--text-min); }
+  .b7-table td, .b7-table th { white-space: nowrap; }
+  .b7-table td.wrap { white-space: normal; min-width: 260px; }
+  .panel[hidden] { display: none; }
+  .events { list-style: none; margin: 0; padding: 0; display: grid; }
+  .events li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: var(--space-16); padding: var(--space-12) 0; border-top: 1px solid var(--line); font-size: var(--text-label); }
+  .events li:first-child { border-top: 0; }
+  .events time { font-family: var(--font-mono); font-size: var(--text-min); color: var(--muted); padding-top: 2px; }
+  .events p { margin: var(--space-4) 0 0; color: var(--sub); }
+  .phases-wrap { overflow-x: auto; }
+  .phases-wrap .b7-phases { min-width: 520px; }
+
+  @media (max-width: 1080px) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 820px) {
+    .app { grid-template-columns: minmax(0, 1fr); }
+    .side { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; padding: var(--space-12) 16px; border-right: 0; border-bottom: 1px solid var(--line); }
+    .side img { width: 110px; margin: 0; }
+    .side nav { display: none; }
+    .side .ctx { margin: 0; display: flex; align-items: center; }
+    .side .ctx .note { display: none; }
+    main { padding: var(--space-24) 16px; }
+    .b7-h1 { font-size: var(--text-h2); }
+    .b7-card { padding: var(--space-16); }
+    .events li { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+  }
+  @media (max-width: 560px) {
+    .phases-wrap .b7-phases { min-width: 0; flex-wrap: wrap; }
+    .phases-wrap .b7-phase { flex: 1 1 30%; border-radius: 0; }
+  }
+</style>
+</head>
+<body class="b7">
+<div class="app">
+  <aside class="side">
+    <img data-b7-logo="horizontal" src="packages/design/src/assets/logos/beskar7-horizontal-color-light.svg" alt="Beskar7">
+    <nav aria-label="Console">
+      <a href="Beskar7%20Console%20-%20Hosts.html" aria-current="page">PhysicalHosts <span>12</span></a>
+      <a href="#">Beskar7Machines <span>7</span></a>
+      <a href="#">Beskar7Clusters <span>2</span></a>
+      <a href="#">Templates <span>3</span></a>
+    </nav>
+    <div class="ctx">
+      <p class="note">Proposal. Beskar7 has no console today; every value on this screen comes from the PhysicalHost's spec and status.</p>
+      <button class="b7-btn b7-btn--secondary b7-btn--sm" type="button" data-b7-theme-toggle>Dark theme</button>
+    </div>
+  </aside>
+
+  <main>
+    <span class="crumbs"><a href="Beskar7%20Console%20-%20Hosts.html">PhysicalHosts</a> / bmh-r12-02</span>
+    <div class="head">
+      <div class="title">
+        <div class="title-row"><h1 class="b7-h1">bmh-r12-02</h1><span class="b7-status b7-tone-progress" data-pulse>Deploying</span></div>
+        <p>Claimed by Beskar7Machine <span class="b7-code">k3s-md-7xq2c</span> in zone rack-a. The inspector is writing the image to the target disk.</p>
+      </div>
+      <div class="row">
+        <button class="b7-btn b7-btn--ghost" type="button">View YAML</button>
+        <button class="b7-btn b7-btn--secondary" type="button">Re-run inspection</button>
+        <button class="b7-btn b7-btn--danger" type="button">Release host</button>
+      </div>
+    </div>
+
+    <div class="phases-wrap">
+      <ol class="b7-phases" aria-label="Provisioning phases">
+        <li class="b7-phase" data-state="done">Available</li>
+        <li class="b7-phase" data-state="done">InUse</li>
+        <li class="b7-phase" data-state="done">Inspecting</li>
+        <li class="b7-phase" data-state="current">Deploying</li>
+        <li class="b7-phase">Ready</li>
+      </ol>
+    </div>
+
+    <div class="b7-tabs" role="tablist" aria-label="Host sections">
+      <button class="b7-tab" role="tab" type="button" aria-selected="true" aria-controls="p-overview" id="t-overview">Overview</button>
+      <button class="b7-tab" role="tab" type="button" aria-selected="false" aria-controls="p-inspection" id="t-inspection">Inspection</button>
+      <button class="b7-tab" role="tab" type="button" aria-selected="false" aria-controls="p-conditions" id="t-conditions">Conditions</button>
+      <button class="b7-tab" role="tab" type="button" aria-selected="false" aria-controls="p-events" id="t-events">Events</button>
+    </div>
+
+    <!-- OVERVIEW -->
+    <section class="panel stack" id="p-overview" role="tabpanel" aria-labelledby="t-overview">
+      <div class="facts">
+        <div class="fact"><small>CPU cores</small><strong>32</strong><small>2 × Xeon Silver 4314</small></div>
+        <div class="fact"><small>Memory</small><strong>256 GB</strong><small>8 × 32 GB DDR4</small></div>
+        <div class="fact"><small>Disks</small><strong>2</strong><small>960 GB + 1920 GB NVMe</small></div>
+        <div class="fact"><small>NICs</small><strong>2</strong><small>25 Gb/s</small></div>
+      </div>
+      <div class="cols">
+        <div class="b7-card">
+          <div class="b7-card__head"><h2 class="b7-h3">Machine</h2><span class="b7-status b7-tone-progress">Provisioning</span></div>
+          <dl class="b7-kv">
+            <dt>Beskar7Machine</dt><dd>k3s-md-7xq2c</dd>
+            <dt>Cluster</dt><dd>k3s</dd>
+            <dt>Provider ID</dt><dd>set when Ready</dd>
+            <dt>Target image</dt><dd>http://10.20.0.10/images/kairos-k3s.raw</dd>
+            <dt>Digest</dt><dd>sha256:9f2c7d41…e41a</dd>
+            <dt>Target disk</dt><dd>/dev/disk/by-id/nvme-SAMSUNG_MZQL2960HCJR-00A07_S64FNE0R</dd>
+            <dt>Deploying since</dt><dd>2026-12-11 09:42:18 UTC</dd>
+          </dl>
+        </div>
+        <div class="b7-card">
+          <div class="b7-card__head"><h2 class="b7-h3">BMC</h2><span class="b7-status b7-tone-ready">RedfishConnectionReady</span></div>
+          <dl class="b7-kv">
+            <dt>Address</dt><dd>https://10.20.0.32</dd>
+            <dt>Credentials</dt><dd>Secret bmc-r12-02</dd>
+            <dt>CA bundle</dt><dd>Secret bmc-ca-bundle</dd>
+            <dt>Power</dt><dd>On</dd>
+            <dt>System</dt><dd>Supermicro SYS-120U-TNR</dd>
+            <dt>Serial</dt><dd>S412873X1A27019</dd>
+            <dt>Health</dt><dd>OK</dd>
+          </dl>
+        </div>
+      </div>
+      <div class="b7-alert b7-tone-progress">
+        <span class="b7-alert__title">Deployment running</span>
+        <span class="b7-alert__body">The deployment timeout is 20 minutes from the Deploying timestamp. If it passes, the Beskar7Machine fails with DeploymentTimedOut; the host keeps its state.</span>
+      </div>
+    </section>
+
+    <!-- INSPECTION -->
+    <section class="panel stack" id="p-inspection" role="tabpanel" aria-labelledby="t-inspection" hidden>
+      <div class="b7-card">
+        <div class="b7-card__head"><h2 class="b7-h3">Inspection report</h2><span class="b7-status b7-tone-ready">Complete</span></div>
+        <dl class="b7-kv">
+          <dt>Reported</dt><dd>2026-12-11 09:41:55 UTC</dd>
+          <dt>System</dt><dd>Supermicro SYS-120U-TNR · S412873X1A27019</dd>
+          <dt>Boot mode</dt><dd>UEFI</dd>
+          <dt>Firmware</dt><dd>BIOS 1.8</dd>
+        </dl>
+      </div>
+      <h2 class="b7-h3">CPUs</h2>
+      <div class="b7-table-wrap"><table class="b7-table">
+        <thead><tr><th>ID</th><th>Vendor</th><th>Model</th><th>Cores</th><th>Threads</th><th>Frequency</th></tr></thead>
+        <tbody>
+          <tr><td class="b7-mono">CPU0</td><td>Intel</td><td>Xeon Silver 4314</td><td>16</td><td>32</td><td>2.40 GHz</td></tr>
+          <tr><td class="b7-mono">CPU1</td><td>Intel</td><td>Xeon Silver 4314</td><td>16</td><td>32</td><td>2.40 GHz</td></tr>
+        </tbody></table></div>
+      <h2 class="b7-h3">Memory</h2>
+      <div class="b7-table-wrap"><table class="b7-table">
+        <thead><tr><th>ID</th><th>Type</th><th>Capacity</th><th>Speed</th></tr></thead>
+        <tbody>
+          <tr><td class="b7-mono">DIMM A1–A4</td><td>DDR4</td><td>4 × 32 GB</td><td>3200 MT/s</td></tr>
+          <tr><td class="b7-mono">DIMM B1–B4</td><td>DDR4</td><td>4 × 32 GB</td><td>3200 MT/s</td></tr>
+        </tbody></table></div>
+      <h2 class="b7-h3">Disks</h2>
+      <div class="b7-table-wrap"><table class="b7-table">
+        <thead><tr><th>Name</th><th>Model</th><th>Size</th><th>Type</th><th>Serial</th></tr></thead>
+        <tbody>
+          <tr><td class="b7-mono">/dev/nvme0n1</td><td>SAMSUNG MZQL2960HCJR</td><td>960 GB</td><td>NVMe</td><td class="b7-mono">S64FNE0R</td></tr>
+          <tr><td class="b7-mono">/dev/nvme1n1</td><td>SAMSUNG MZQL21T9HCJR</td><td>1920 GB</td><td>NVMe</td><td class="b7-mono">S64GNE0T</td></tr>
+        </tbody></table></div>
+      <h2 class="b7-h3">NICs</h2>
+      <div class="b7-table-wrap"><table class="b7-table">
+        <thead><tr><th>Name</th><th>MAC</th><th>Driver</th><th>Speed</th><th>Addresses</th></tr></thead>
+        <tbody>
+          <tr><td class="b7-mono">eno1</td><td class="b7-mono">3c:ec:ef:41:9a:10</td><td>ice</td><td>25 Gb/s</td><td class="b7-mono">10.20.1.32</td></tr>
+          <tr><td class="b7-mono">eno2</td><td class="b7-mono">3c:ec:ef:41:9a:11</td><td>ice</td><td>25 Gb/s</td><td class="b7-mono">none</td></tr>
+        </tbody></table></div>
+    </section>
+
+    <!-- CONDITIONS -->
+    <section class="panel stack" id="p-conditions" role="tabpanel" aria-labelledby="t-conditions" hidden>
+      <div class="b7-table-wrap"><table class="b7-table">
+        <thead><tr><th>Type</th><th>Status</th><th>Reason</th><th>Message</th><th>Last transition</th></tr></thead>
+        <tbody>
+          <tr><td class="b7-mono">RedfishConnectionReady</td><td><span class="b7-status b7-tone-ready">True</span></td><td class="b7-mono">RedfishConnected</td><td class="wrap">The BMC answered the last power query.</td><td class="b7-mono">41d</td></tr>
+          <tr><td class="b7-mono">HostAvailable</td><td><span class="b7-status b7-tone-idle">False</span></td><td class="b7-mono">HostClaimed</td><td class="wrap">Claimed by Beskar7Machine k3s-md-7xq2c.</td><td class="b7-mono">14m</td></tr>
+          <tr><td class="b7-mono">HostInspected</td><td><span class="b7-status b7-tone-ready">True</span></td><td class="b7-mono">HostInspected</td><td class="wrap">Inspection report accepted.</td><td class="b7-mono">8m</td></tr>
+        </tbody></table></div>
+      <p class="note">HostAvailable is False for as long as a consumer holds the host. It returns to True when the claim is released.</p>
+    </section>
+
+    <!-- EVENTS -->
+    <section class="panel stack" id="p-events" role="tabpanel" aria-labelledby="t-events" hidden>
+      <div class="b7-card">
+        <ol class="events">
+          <li><time>09:42:18</time><div><span class="b7-status b7-tone-progress">Deploying</span><p>Inspection report validated against hardwareRequirements. The inspector started the image write.</p></div></li>
+          <li><time>09:41:55</time><div><span class="b7-label">Inspection report received</span><p>HostInspected is True. 2 CPUs, 8 DIMMs, 2 disks, 2 NICs.</p></div></li>
+          <li><time>09:36:02</time><div><span class="b7-status b7-tone-progress">Inspecting</span><p>One-time PXE boot set over Redfish and the host powered on.</p></div></li>
+          <li><time>09:35:47</time><div><span class="b7-status b7-tone-claimed">InUse</span><p>Claimed by Beskar7Machine k3s-md-7xq2c.</p></div></li>
+        </ol>
+      </div>
+      <p class="note">State changes are read from the status timestamps and condition transitions; the controller records few Kubernetes events today.</p>
+    </section>
+  </main>
+</div>
+
+<script>
+  // Tabs: one panel visible at a time; arrow keys move between tabs.
+  (() => {
+    const tabs = [...document.querySelectorAll('[role="tab"]')];
+    const show = t => {
+      for (const x of tabs) {
+        const on = x === t;
+        x.setAttribute('aria-selected', on);
+        x.tabIndex = on ? 0 : -1;
+        document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+      }
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => show(t));
+      t.addEventListener('keydown', e => {
+        const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; show(n); n.focus(); }
+      });
+    });
+    show(tabs[0]);
+  })();
+  // Theme toggle: an explicit choice on <html> wins over the system setting; logos follow the theme.
+  (() => {
+    const root = document.documentElement, mq = matchMedia('(prefers-color-scheme: dark)');
+    const dark = () => root.dataset.theme ? root.dataset.theme === 'dark' : mq.matches;
+    const sync = () => {
+      for (const b of document.querySelectorAll('[data-b7-theme-toggle]')) b.textContent = dark() ? 'Light theme' : 'Dark theme';
+      for (const img of document.querySelectorAll('img[data-b7-logo]')) img.src = `packages/design/src/assets/logos/beskar7-${img.dataset.b7Logo}-color-${dark() ? 'dark' : 'light'}.svg`;
+    };
+    document.addEventListener('click', e => { if (e.target.closest('[data-b7-theme-toggle]')) { root.dataset.theme = dark() ? 'light' : 'dark'; sync(); } });
+    mq.addEventListener('change', sync);
+    sync();
+  })();
+</script>
+</body>
+</html>
