@@ -1,0 +1,45 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { BrandPalette, ColorGrid, ContrastTable, DoDont, StatusPalette, SteelRamp } from "../../../.storybook/blocks/index.tsx";
+
+<Meta title="Foundations/Color" />
+
+# Color
+
+Two layers. The **brand, steel and status colours** are fixed: the mark's plates, forge amber, and the host-state fills. The **theme tokens** are what components use: a role (`surface`, `sub`, `accent`, `line`) with one value per theme. Switch the theme and every component follows, because no component names a colour (the tests fail the build if one does).
+
+## From the mark
+
+The three plates on void, and forge amber: the one accent. Void ink on amber, never white.
+
+<BrandPalette />
+
+## Steel
+
+Every neutral comes from the plates: a cool blue-grey at about 225°. There is no pure grey and no pure black anywhere.
+
+<SteelRamp />
+
+## Host status
+
+Status is a plate in the state's colour beside the state's name, written as the API writes it. `phaseTone()` maps any PhysicalHost, Beskar7Machine or provisioning-run state onto one of seven tones.
+
+<StatusPalette />
+
+Warning yellow is lighter and yellower than forge amber, so a degraded host never reads as a claimed one. Progress and error differ in lightness as well as hue.
+
+## Theme tokens
+
+Every swatch is live: switch the toolbar theme and it changes.
+
+<ColorGrid />
+
+## Contrast
+
+Computed from the token values. Text needs 4.5:1; control borders and focus rings need 3:1. `npm run check` fails a pair that drops under its floor.
+
+<ContrastTable />
+
+<DoDont
+  doText="Paint with the semantic tokens: bg-surface, text-sub, border-line, bg-accent with text-on-accent."
+  dontText="Name a brand or steel colour in a component (bg-forge, text-steel-600), or put white text on forge amber."
+/>

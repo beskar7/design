@@ -59,11 +59,19 @@
   .animate-fade-up {
     animation: b7-fade-up var(--duration-slow) var(--ease-out) both;
   }
+  .animate-fade-in {
+    animation: b7-fade-in var(--duration-base) var(--ease-out) both;
+  }
+  .animate-fade-out {
+    animation: b7-fade-out var(--duration-fast) var(--ease-out) both;
+  }
   .animate-pulse-plate {
     animation: b7-pulse calc(1400ms * var(--duration-scale)) var(--ease-out) infinite;
   }
   @media (prefers-reduced-motion: reduce) {
     .animate-fade-up,
+    .animate-fade-in,
+    .animate-fade-out,
     .animate-pulse-plate {
       animation: none;
     }
@@ -78,6 +86,22 @@
   to {
     opacity: 1;
     transform: translate3d(0, 0, 0);
+  }
+}
+@keyframes b7-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes b7-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
   }
 }
 @keyframes b7-pulse {
@@ -129,27 +153,27 @@
   }
 }
 
-/* Logo color="auto": both colourways are in the page; the theme shows one. */
-.b7-logo-dark {
-  display: none;
+/* Logo color="auto": both colourways are in the page and the theme shows one.
+   Custom properties inherit from the nearest [data-theme], so a dark section
+   inside a light page (or the reverse) shows the right logo. */
+:root,
+[data-theme="light"] {
+  --b7-logo-light: block;
+  --b7-logo-dark: none;
 }
-[data-theme="dark"] .b7-logo-light {
-  display: none;
-}
-[data-theme="dark"] .b7-logo-dark {
-  display: block;
+[data-theme="dark"] {
+  --b7-logo-light: none;
+  --b7-logo-dark: block;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .b7-logo-light {
-    display: none;
-  }
-  :root:not([data-theme="light"]) .b7-logo-dark {
-    display: block;
+  :root:not([data-theme="light"]) {
+    --b7-logo-light: none;
+    --b7-logo-dark: block;
   }
 }
-[data-theme="light"] .b7-logo-light {
-  display: block;
+.b7-logo-light {
+  display: var(--b7-logo-light, block);
 }
-[data-theme="light"] .b7-logo-dark {
-  display: none;
+.b7-logo-dark {
+  display: var(--b7-logo-dark, none);
 }

@@ -197,6 +197,7 @@ function tailwindCss(t) {
     out.push(`  --text-${k}--letter-spacing: ${v.tracking};`);
     out.push(`  --text-${k}--line-height: ${v.lineHeight};`);
   }
+  out.push(`  --text-min: ${t.font.minSize};`);
   out.push("", `  /* The spacing scale is ${t.space.join(", ")} px. */`, "  --spacing: 4px;", "");
   out.push(`  /* ${t.radiusNote} */`, "  --radius-*: initial;");
   for (const [k, v] of Object.entries(t.radius)) out.push(`  --radius-${k}: ${v};`);

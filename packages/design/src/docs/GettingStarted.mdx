@@ -1,0 +1,58 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Getting started" />
+
+# Getting started
+
+## React
+
+```sh
+npm install @beskar7/design
+```
+
+```tsx
+import "@beskar7/design/fonts.css";
+import "@beskar7/design/styles.css";
+import { Button, StatusBadge } from "@beskar7/design";
+
+export function HostRow() {
+  return (
+    <div className="flex items-center gap-4">
+      <span className="font-mono">bmh-r12-04</span>
+      <StatusBadge state="Ready" />
+      <Button size="sm" variant="secondary">Re-run inspection</Button>
+    </div>
+  );
+}
+```
+
+`styles.css` carries Tailwind's preflight and only the utilities the components use, in cascade layers, so your own unlayered CSS still wins.
+
+## Tailwind 4 in your app
+
+```css
+@import "tailwindcss";
+@import "@beskar7/design/tailwind.css";
+@source "../node_modules/@beskar7/design/dist";
+```
+
+The theme replaces Tailwind's palette with the Beskar7 tokens: `bg-surface`, `text-ink`, `border-line`, `bg-accent`, `bg-status-ready` …
+
+## No build step
+
+```html
+<link rel="stylesheet" href="https://unpkg.com/@beskar7/design/dist/fonts.css" />
+<link rel="stylesheet" href="https://unpkg.com/@beskar7/design/dist/tokens.css" />
+<link rel="stylesheet" href="https://unpkg.com/@beskar7/design/dist/components.css" />
+<span class="b7-status b7-tone-ready">Ready</span>
+```
+
+## Go
+
+A Go server can embed `dist/` with `embed.FS`; see `packages/design/examples/go-embed`.
+
+## Tokens as data
+
+```ts
+import { forge, plates, status, themeLight } from "@beskar7/design/tokens";
+```

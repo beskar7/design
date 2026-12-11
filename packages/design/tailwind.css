@@ -79,6 +79,7 @@
   --text-mono--font-weight: 400;
   --text-mono--letter-spacing: 0em;
   --text-mono--line-height: 1.6;
+  --text-min: 12px;
 
   /* The spacing scale is 4, 8, 12, 16, 24, 32, 48, 64, 96 px. */
   --spacing: 4px;
