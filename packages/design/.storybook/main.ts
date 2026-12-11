@@ -13,6 +13,31 @@ const config: StorybookConfig = {
     "@storybook/addon-a11y",
     "@storybook/addon-themes",
   ],
+  // Storybook 11 sorts the sidebar from here; parameters.options.storySort in preview is ignored.
+  storySorts: [
+    {
+      order: [
+        "Introduction",
+        "Getting started",
+        "Foundations",
+        [
+          "Brand",
+          "Color",
+          "Typography",
+          "Spacing & layout",
+          "Radius, elevation & motion",
+          "Theming",
+          "Icons",
+          "Naming",
+        ],
+        "Components",
+        "Patterns",
+        "Pages",
+        "Adoption",
+        "Changelog",
+      ],
+    },
+  ],
   framework: { name: "@storybook/react-vite", options: {} },
   // Served at /logos/… and /fonts/…: the manager's brand image and preview-head's fonts.css.
   staticDirs: ["../src/assets"],
