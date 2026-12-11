@@ -85,7 +85,7 @@ Both are self-hosted under the SIL Open Font License; no page makes a font reque
 
 ## Iconography
 
-There is no icon set yet. Status uses the plate glyph and nothing else. Until a set is chosen, use text labels; do not mix icon libraries.
+Icons are [Lucide](https://lucide.dev): 16px in controls, 20px in navigation, in the colour of the text beside them. Status is never an icon: it is the plate glyph beside the state's name. Do not mix icon libraries.
 
 ## Voice
 
@@ -99,4 +99,4 @@ Written for operators who run racks. Say what the system did and what to do next
 
 ## Components
 
-The component layer is framework-free CSS (`packages/design/src/styles/components.css`, the `b7-` classes), loaded after the tokens. Each component card here shows its markup and states: Button, Status, Badge, Phases, HostCard, HostsTable, Alert, Field, Tabs, Terminal.
+Two layers, one look. `@beskar7/design` ships React components (Button, StatusBadge, Alert, Dialog, Table, Phases, PlateStack and more; see the Storybook at https://beskar7.github.io/design/storybook/). The framework-free CSS (`packages/design/src/styles/components.css`, the `b7-` classes) covers pages with no build step. Each component card here shows the `b7-` markup and states: Button, Status, Badge, Phases, HostCard, HostsTable, Alert, Field, Tabs, Terminal.
