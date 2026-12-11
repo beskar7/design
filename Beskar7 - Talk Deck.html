@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beskar7 Talk Deck</title>
+<link rel="stylesheet" href="packages/design/src/assets/fonts/fonts.css">
+<link rel="stylesheet" href="packages/design/tokens.css">
+<link rel="stylesheet" href="packages/design/src/styles/components.css">
+<style>
+  /* A 1920×1080 slide template, light only. Each slide sits in a frame that snaps to the viewport and is scaled
+     to fit it; print lays out one slide per 1920×1080 page (npm run pdf). */
+  @page { size: 1920px 1080px; margin: 0; }
+  html, body { margin: 0; }
+  html { scroll-snap-type: y mandatory; background: var(--steel-900); }
+  body { background: var(--steel-900); }
+  * { box-sizing: border-box; }
+
+  .frame { position: relative; overflow: hidden; height: 100vh; height: 100svh; scroll-snap-align: start; }
+  .slide { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform: translate(-50%, -50%) scale(var(--b7-scale, 0.5)); transform-origin: center;
+           background: var(--bg); color: var(--ink); font-family: var(--font-sans); padding: 96px 144px; display: flex; flex-direction: column; overflow: hidden; }
+  @media (max-aspect-ratio: 4/3) { .frame { height: 56.25vw; } html { scroll-snap-type: none; } }
+
+  /* Slide type: sizes are for a 1920-wide canvas seen from the back of a room. */
+  .kicker { font-family: var(--font-mono); font-size: 26px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .s-title { margin: 0; font-size: 136px; line-height: 1; font-weight: var(--text-display-weight); font-stretch: var(--text-display-stretch); letter-spacing: var(--text-display-tracking); }
+  .s-h { margin: 0; font-size: 84px; line-height: 1.05; font-weight: var(--text-h1-weight); font-stretch: var(--text-h1-stretch); letter-spacing: var(--text-h1-tracking); }
+  .s-lead { margin: 0; font-size: 40px; line-height: 1.4; color: var(--sub); max-width: 1320px; }
+  .s-body { font-size: 34px; line-height: 1.45; color: var(--sub); }
+  .mono { font-family: var(--font-mono); }
+  .grow { flex: 1; min-height: 0; }
+  .head { display: flex; flex-direction: column; gap: 24px; margin-bottom: 56px; }
+  .foot { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 22px; color: var(--muted); padding-top: 32px; border-top: 2px solid var(--line); }
+  .foot img { height: 36px; width: auto; display: block; }
+
+  .title-slide { justify-content: space-between; }
+  .title-slide .logo { height: 96px; width: auto; align-self: flex-start; }
+  .title-slide .who { display: flex; gap: 64px; font-size: 30px; color: var(--sub); }
+  .title-slide .who strong { color: var(--ink); font-weight: var(--font-weight-semibold); }
+  .bar { position: absolute; left: 0; top: 0; bottom: 0; width: 24px; background: var(--accent); }
+
+  .points { list-style: none; margin: 0; padding: 0; display: grid; gap: 40px; }
+  .points li { display: grid; grid-template-columns: 72px 1fr; gap: 24px; font-size: 40px; line-height: 1.35; }
+  .points li span { font-family: var(--font-mono); font-size: 28px; color: var(--muted); padding-top: 8px; }
+  .points b { font-weight: var(--font-weight-semibold); color: var(--ink); }
+  .points em { font-style: normal; color: var(--sub); }
+
+  .diagram { width: 100%; height: 100%; }
+  .diagram .box { fill: var(--surface); stroke: var(--line-strong); stroke-width: 2; }
+  .diagram .box--accent { stroke: var(--accent); stroke-width: 4; }
+  .diagram .lbl { fill: var(--ink); font-family: var(--font-sans); font-size: 40px; font-weight: 640; font-stretch: 108%; }
+  .diagram .sub { fill: var(--sub); font-family: var(--font-sans); font-size: 23px; }
+  .diagram .num { fill: var(--muted); font-family: var(--font-mono); font-size: 24px; }
+  .diagram .arrow { stroke: var(--muted); stroke-width: 4; fill: none; }
+  .diagram .head-fill { fill: var(--muted); }
+  .diagram .state { font-family: var(--font-mono); font-size: 24px; fill: var(--ink); }
+  .diagram .p-claim { fill: var(--accent); }
+  .diagram .p-progress { fill: var(--status-progress); }
+  .diagram .p-ready { fill: var(--status-ready); }
+  .diagram .band { fill: var(--raised); }
+  .diagram .band-t { fill: var(--sub); font-family: var(--font-mono); font-size: 24px; }
+
+  .crds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 28px; margin-bottom: 40px; }
+  .crd { background: var(--surface); border: 2px solid var(--line); border-radius: var(--radius-lg); padding: 32px 36px; display: flex; flex-direction: column; gap: 16px; }
+  .crd h3 { margin: 0; font-family: var(--font-mono); font-size: 32px; font-weight: var(--font-weight-medium); }
+  .crd p { margin: 0; font-size: 27px; line-height: 1.4; color: var(--sub); }
+  .crd--wide { grid-column: span 1; }
+
+  .states { display: flex; flex-wrap: wrap; gap: 16px 40px; }
+  .states .b7-status { font-size: 28px; gap: 16px; }
+  .states .b7-status::before { width: 26px; height: 15px; }
+
+  .term { background: var(--code); color: var(--code-ink); border-radius: var(--radius-lg); overflow: hidden; font-family: var(--font-mono); }
+  .term .bar-t { background: var(--code-bar); color: var(--code-muted); font-size: 24px; padding: 18px 32px; }
+  .term pre { margin: 0; padding: 32px 40px; font-size: 28px; line-height: 1.5; }
+  .term .p { color: var(--code-key); }
+  .term .c { color: var(--code-muted); }
+
+  .road { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .road > div { border-top: 8px solid var(--line-strong); padding-top: 32px; display: flex; flex-direction: column; gap: 20px; }
+  .road > div.now { border-top-color: var(--accent); }
+  .road h3 { margin: 0; font-size: 44px; font-weight: var(--text-h2-weight); font-stretch: var(--text-h2-stretch); }
+  .road ul { margin: 0; padding-left: 1.1em; display: grid; gap: 14px; font-size: 30px; line-height: 1.4; color: var(--sub); }
+
+  .thanks { justify-content: center; gap: 56px; }
+  .links { display: grid; grid-template-columns: auto 1fr; gap: 20px 48px; font-size: 36px; }
+  .links span:nth-child(odd) { color: var(--muted); }
+  .links span:nth-child(even) { font-family: var(--font-mono); }
+
+  .hint { position: fixed; right: 16px; bottom: 16px; z-index: 3; font-family: var(--font-mono); font-size: var(--text-min); color: var(--plate-1); background: var(--void); padding: var(--space-4) var(--space-8); border-radius: var(--radius-base); }
+
+  @media print {
+    html, body { background: none; scroll-snap-type: none; }
+    .frame { width: 1920px; height: 1080px; break-after: page; }
+    .frame:last-of-type { break-after: auto; }
+    .slide { transform: none; left: 0; top: 0; }
+    .hint { display: none; }
+  }
+</style>
+</head>
+<body class="b7">
+
+<div class="frame"><section class="slide title-slide" data-label="Title" aria-label="Slide 1: title">
+  <span class="bar" aria-hidden="true"></span>
+  <img class="logo" src="packages/design/src/assets/logos/beskar7-horizontal-color-light.svg" alt="Beskar7">
+  <div style="display:flex;flex-direction:column;gap:40px">
+    <span class="kicker">Cluster API · bare metal</span>
+    <h1 class="s-title">Bare-metal hosts as Cluster API machines</h1>
+    <p class="s-lead">Redfish, iPXE and a digest-pinned disk image, behind the provider contract you already use.</p>
+  </div>
+  <div class="who"><span><strong>Speaker name</strong> · role</span><span>Event · city · 2026</span></div>
+</section></div>
+
+<div class="frame"><section class="slide" data-label="Problem" aria-label="Slide 2: the problem">
+  <div class="head"><span class="kicker">01 · The problem</span><h2 class="s-h">Bare metal still sits outside the cluster's API</h2></div>
+  <ol class="points grow" style="margin-bottom:40px">
+    <li><span>01</span><div><b>Every vendor has its own BMC tooling.</b> <em>Scripts that work on one rack break on the next.</em></div></li>
+    <li><span>02</span><div><b>Hardware is assumed, not checked.</b> <em>A node with a missing disk fails after it has joined.</em></div></li>
+    <li><span>03</span><div><b>Images drift.</b> <em>What was tested is not always what was written to the disk.</em></div></li>
+    <li><span>04</span><div><b>Cluster API expects a provider.</b> <em>Without one, bare metal cannot use clusterctl, MachineDeployments or ClusterClass.</em></div></li>
+  </ol>
+  <div class="foot"><img src="packages/design/src/assets/logos/beskar7-horizontal-color-light.svg" alt="Beskar7"><span>02</span></div>
+</section></div>
+
+<div class="frame"><section class="slide" data-label="How it works" aria-label="Slide 3: how it works">
+  <div class="head"><span class="kicker">02 · How it works</span><h2 class="s-h">One code path, any Redfish BMC</h2></div>
+  <div class="grow" style="display:flex;align-items:center">
+    <svg class="diagram" viewBox="0 0 1632 560" role="img" aria-label="Redfish, then iPXE, then inspect, then image write, then Ready">
+      <defs><marker id="b7-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path class="head-fill" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+      <rect class="band" x="0" y="0" width="1632" height="64" rx="6"/>
+      <text class="band-t" x="24" y="42">Beskar7 controller</text>
+      <text class="band-t" x="680" y="42">On the host: beskar7-inspector</text>
+      <g transform="translate(0,120)">
+        <rect class="box" x="0" y="0" width="272" height="260" rx="6"/>
+        <text class="num" x="28" y="48">01</text><text class="lbl" x="28" y="104">Redfish</text>
+        <text class="sub" x="28" y="152">Claim the host,</text><text class="sub" x="28" y="186">one-time PXE boot,</text><text class="sub" x="28" y="220">power on</text>
+        <path class="arrow" d="M276 130 H332" marker-end="url(#b7-arrow)"/>
+        <rect class="box" x="340" y="0" width="272" height="260" rx="6"/>
+        <text class="num" x="368" y="48">02</text><text class="lbl" x="368" y="104">iPXE</text>
+        <text class="sub" x="368" y="152">Boot the inspector</text><text class="sub" x="368" y="186">kernel and initrd</text><text class="sub" x="368" y="220">over the network</text>
+        <path class="arrow" d="M616 130 H672" marker-end="url(#b7-arrow)"/>
+        <rect class="box" x="680" y="0" width="272" height="260" rx="6"/>
+        <text class="num" x="708" y="48">03</text><text class="lbl" x="708" y="104">Inspect</text>
+        <text class="sub" x="708" y="152">Report CPUs, memory,</text><text class="sub" x="708" y="186">disks and NICs;</text><text class="sub" x="708" y="220">check requirements</text>
+        <path class="arrow" d="M956 130 H1012" marker-end="url(#b7-arrow)"/>
+        <rect class="box" x="1020" y="0" width="272" height="260" rx="6"/>
+        <text class="num" x="1048" y="48">04</text><text class="lbl" x="1048" y="104">Image write</text>
+        <text class="sub" x="1048" y="152">Stream the image,</text><text class="sub" x="1048" y="186">verify the digest,</text><text class="sub" x="1048" y="220">write the disk</text>
+        <path class="arrow" d="M1296 130 H1352" marker-end="url(#b7-arrow)"/>
+        <rect class="box box--accent" x="1360" y="0" width="272" height="260" rx="6"/>
+        <text class="num" x="1388" y="48">05</text><text class="lbl" x="1388" y="104">Ready</text>
+        <text class="sub" x="1388" y="152">Reboot into the OS,</text><text class="sub" x="1388" y="186">join the cluster,</text><text class="sub" x="1388" y="220">set the providerID</text>
+      </g>
+      <g transform="translate(0,440)">
+        <path class="p-claim" d="M28 22 L44 13 L60 22 L44 31 z"/><text class="state" x="76" y="31">InUse</text>
+        <path class="p-progress" d="M368 22 L384 13 L400 22 L384 31 z"/><text class="state" x="416" y="31">Inspecting</text>
+        <path class="p-progress" d="M708 22 L724 13 L740 22 L724 31 z"/><text class="state" x="756" y="31">Inspecting</text>
+        <path class="p-progress" d="M1048 22 L1064 13 L1080 22 L1064 31 z"/><text class="state" x="1096" y="31">Deploying</text>
+        <path class="p-ready" d="M1388 22 L1404 13 L1420 22 L1404 31 z"/><text class="state" x="1436" y="31">Ready</text>
+        <text class="band-t" x="0" y="100">PhysicalHost .status.state at each step</text>
+      </g>
+    </svg>
+  </div>
+  <div class="foot"><img src="packages/design/src/assets/logos/beskar7-horizontal-color-light.svg" alt="Beskar7"><span>03</span></div>
+</section></div>
+
+<div class="frame"><section class="slide" data-label="CRDs" aria-label="Slide 4: the custom resources">
+  <div class="head"><span class="kicker">03 · infrastructure.cluster.x-k8s.io/v1beta2</span><h2 class="s-h">Five resources, one API group</h2></div>
+  <div class="crds grow">
+    <div class="crd"><h3>PhysicalHost</h3><p>One server: its BMC connection, power state and inspection report. Standalone inventory.</p></div>
+    <div class="crd"><h3>Beskar7Machine</h3><p>Claims a host, drives inspection and the image write, sets the providerID b7://&lt;ns&gt;/&lt;name&gt;.</p></div>
+    <div class="crd"><h3>Beskar7MachineTemplate</h3><p>The machine spec that control planes and MachineDeployments stamp out.</p></div>
+    <div class="crd"><h3>Beskar7Cluster</h3><p>The control-plane endpoint, and failure domains from the hosts' zone labels.</p></div>
+    <div class="crd"><h3>Beskar7ClusterTemplate</h3><p>A Beskar7Cluster for ClusterClass and topology-managed clusters.</p></div>
+    <div class="crd" style="background:var(--inner)"><h3>Host states</h3><div class="states"><span class="b7-status b7-tone-idle">Available</span><span class="b7-status b7-tone-claimed">InUse</span><span class="b7-status b7-tone-progress">Inspecting</span><span class="b7-status b7-tone-progress">Deploying</span><span class="b7-status b7-tone-ready">Ready</span><span class="b7-status b7-tone-error">Error</span></div></div>
+  </div>
+  <div class="foot"><img src="packages/design/src/assets/logos/beskar7-horizontal-color-light.svg" alt="Beskar7"><span>04</span></div>
+</section></div>
+
+<div class="frame"><section class="slide" data-label="Statement" aria-label="Slide 5: statement" style="background:var(--accent);color:var(--on-accent);justify-content:center">
+  <span class="kicker" style="color:var(--on-accent)">04 · Integrity</span>
+  <h2 class="s-title" style="margin-top:40px;max-width:1500px">The disk gets the bytes you pinned, or nothing.</h2>
+  <p class="s-lead" style="margin-top:48px;color:var(--on-accent)">targetImageDigest is required. The inspector refuses to write on a mismatch.</p>
+</section></div>
+
+<div class="frame"><section class="slide" data-label="Demo" aria-label="Slide 6: demo">
+  <div class="head"><span class="kicker">05 · Demo</span><h2 class="s-h">From enrolled to Ready</h2></div>
+  <div class="term grow" style="margin-bottom:40px">
+    <div class="bar-t">capi-system · kubectl</div>
+<pre><span class="p">$ </span>kubectl apply -f bmh-r12-04.yaml
+physicalhost.infrastructure.cluster.x-k8s.io/bmh-r12-04 created
+<span class="p">$ </span>kubectl scale machinedeployment k3s-md --replicas=1
+<span class="p">$ </span>kubectl get physicalhost bmh-r12-04 -w
+NAME         STATE        READY   AGE
+bmh-r12-04   Available    true    4s
+bmh-r12-04   InUse        true    31s
+bmh-r12-04   Inspecting   true    33s
+bmh-r12-04   Deploying    true    4m
+bmh-r12-04   Ready        true    10m   <span class="c"># providerID b7://capi-system/bmh-r12-04</span></pre>
+  </div>
+  <div class="foot"><img src="packages/design/src/assets/logos/beskar7-horizontal-color-light.svg" alt="Beskar7"><span>06</span></div>
+</section></div>
+
+<div class="frame"><section class="slide" data-label="Conformance" aria-label="Slide 7: Cluster API conformance">
+  <div class="head"><span class="kicker">06 · Conformance</span><h2 class="s-h">A provider like any other</h2></div>
+  <ol class="points grow" style="margin-bottom:40px">
+    <li><span>01</span><div><b>Pause and move.</b> <em>Honours spec.paused and the paused annotation; clusterctl move takes hosts along.</em></div></li>
+    <li><span>02</span><div><b>Provisioned means booted.</b> <em>status.initialization.provisioned and the providerID only once the host is Ready.</em></div></li>
+    <li><span>03</span><div><b>Failure domains.</b> <em>A claim never reaches outside the Machine's zone.</em></div></li>
+    <li><span>04</span><div><b>Terminal failures are conditions.</b> <em>InfrastructureReady=False with the reason, mirrored into the Machine.</em></div></li>
+  </ol>
+  <div class="foot"><img src="packages/design/src/assets/logos/beskar7-horizontal-color-light.svg" alt="Beskar7"><span>07</span></div>
+</section></div>
+
+<div class="frame"><section class="slide" data-label="Roadmap" aria-label="Slide 8: roadmap">
+  <div class="head"><span class="kicker">07 · Roadmap</span><h2 class="s-h">Where it goes next</h2></div>
+  <div class="road grow">
+    <div class="now"><h3>Now · v0.13</h3><ul><li>v1beta2 API, additive-only</li><li>clusterctl init and move</li><li>ClusterClass templates</li><li>Validated on emulated BMCs</li></ul></div>
+    <div><h3>Next</h3><ul><li>Pilots on physical vendor BMCs</li><li>A place in clusterctl's built-in provider list</li><li>Docs site on GitHub Pages</li></ul></div>
+    <div><h3>Later</h3><ul><li>A stable v1 API</li><li>An operator console built on this design system</li></ul></div>
+  </div>
+  <div class="foot"><img src="packages/design/src/assets/logos/beskar7-horizontal-color-light.svg" alt="Beskar7"><span>08</span></div>
+</section></div>
+
+<div class="frame"><section class="slide thanks" data-label="Thanks" aria-label="Slide 9: thanks">
+  <span class="bar" aria-hidden="true"></span>
+  <img src="packages/design/src/assets/logos/beskar7-horizontal-color-light.svg" alt="Beskar7" style="height:120px;width:auto;align-self:flex-start">
+  <h2 class="s-title">Thank you</h2>
+  <div class="links">
+    <span>Source</span><span>github.com/beskar7/beskar7</span>
+    <span>Inspector</span><span>github.com/beskar7/beskar7-inspector</span>
+    <span>Install</span><span>clusterctl init --infrastructure beskar7</span>
+  </div>
+</section></div>
+
+<div class="hint" aria-hidden="true">← → to move · npm run pdf to export</div>
+
+<script>
+  // Scale each 1920×1080 slide to its frame, and move a whole slide at a time with the keyboard.
+  (() => {
+    const frames = [...document.querySelectorAll('.frame')];
+    const fit = () => {
+      const r = frames[0].getBoundingClientRect();
+      document.documentElement.style.setProperty('--b7-scale', Math.min(r.width / 1920, r.height / 1080));
+    };
+    addEventListener('resize', fit);
+    fit();
+    const current = () => {
+      const mid = innerHeight / 2;
+      const i = frames.findIndex(f => { const r = f.getBoundingClientRect(); return r.top <= mid && r.bottom > mid; });
+      return i < 0 ? 0 : i;
+    };
+    const go = i => frames[Math.max(0, Math.min(frames.length - 1, i))].scrollIntoView({ block: 'start' });
+    addEventListener('keydown', e => {
+      if (e.target.closest('input, textarea, select')) return;
+      const next = ['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key);
+      const prev = ['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key) || (e.key === ' ' && e.shiftKey);
+      if (e.key === 'Home') { e.preventDefault(); go(0); }
+      else if (e.key === 'End') { e.preventDefault(); go(frames.length - 1); }
+      else if (prev) { e.preventDefault(); go(current() - 1); }
+      else if (next) { e.preventDefault(); go(current() + 1); }
+    });
+  })();
+</script>
+</body>
+</html>

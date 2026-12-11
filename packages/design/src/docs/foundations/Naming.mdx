@@ -1,0 +1,21 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Foundations/Naming" />
+
+# Naming
+
+| Thing | Write | Not |
+|---|---|---|
+| The project | Beskar7 | beskar 7, BESKAR7, Beskar-7 |
+| The wordmark, CLI, repository | `beskar7` | |
+| Resource kinds | PhysicalHost, Beskar7Machine, Beskar7MachineTemplate, Beskar7Cluster, Beskar7ClusterTemplate | physical host, B7Machine |
+| States | as the API writes them: InUse, Provisioned, Available | In use, provisioned!, Free |
+| Provider IDs | `b7://capi-system/bmh-r12-02` | |
+
+## Writing
+
+- Name things as the API does, in the same case, everywhere.
+- Errors say what went wrong and how to fix it: "Secret bmc-r12 has no password key. Add one and save again."
+- Buttons say what happens, verb first: Claim host, Release host, Re-run inspection.
+- Never show a BMC password, a URL with credentials, or whether a password is set.
+- No wordplay on the name, and no references to any film or TV franchise. Copy is about hosts, machines and clusters.

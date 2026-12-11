@@ -1,0 +1,15 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { TypeScale } from "../../../.storybook/blocks/index.tsx";
+
+<Meta title="Foundations/Typography" />
+
+# Typography
+
+- **Archivo** (variable, weight 100–900, width 62–125%) for everything people wrote. Display and headings run semi-expanded (115% and 108%), like lettering stamped into a plate; body text stays at normal width. Use `.stretch-display` and `.stretch-heading`.
+- **DM Mono** (400, 500) for everything a machine wrote: resource names, provider IDs, MACs, digests, YAML, terminal output, and the upper-case overlines.
+
+Both are self-hosted under the SIL Open Font License (`@beskar7/design/fonts.css`); no page makes a font request to an outside host. Metric-matched fallbacks keep the layout still while they load. Text is never smaller than 12px.
+
+<TypeScale />
+
+In Tailwind: `text-display`, `text-h1` … `text-mono` carry size, weight, tracking and line height; add `font-mono` for the mono steps.

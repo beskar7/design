@@ -4,28 +4,76 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Beskar7 design</title>
-<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="packages/design/src/assets/fonts/fonts.css">
 <link rel="stylesheet" href="packages/design/tokens.css">
 <link rel="stylesheet" href="packages/design/src/styles/components.css">
 <style>
-  body { margin: 0; }
-  main { max-width: 44rem; margin: 0 auto; padding: var(--space-64) 16px; display: grid; gap: var(--space-24); }
-  ul { margin: 0; padding-left: 1.2em; display: grid; gap: var(--space-8); color: var(--sub); }
-  img { width: 220px; height: auto; }
+  html, body { margin: 0; }
+  body { background: var(--bg); }
+  * { box-sizing: border-box; }
+  main { max-width: 52rem; margin: 0 auto; padding: var(--space-64) 16px; display: grid; gap: var(--space-32); }
+  .head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-16); }
+  .head img { width: 220px; height: auto; display: block; }
+  .intro { margin: 0; }
+  section { display: grid; gap: var(--space-12); }
+  section h2 { margin: 0; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+  .b7 li a { display: grid; gap: 2px; padding: var(--space-12) var(--space-16); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-base); text-decoration: none; color: var(--ink); }
+  .b7 li a:hover { border-color: var(--accent-line); }
+  li strong { font-weight: var(--font-weight-semibold); }
+  li span { color: var(--sub); font-size: var(--text-label); }
 </style>
 </head>
 <body class="b7">
 <main>
-  <picture>
-    <source srcset="assets/logos/beskar7-horizontal-color-dark.svg" media="(prefers-color-scheme: dark)">
-    <img src="assets/logos/beskar7-horizontal-color-light.svg" alt="Beskar7">
-  </picture>
+  <div class="head">
+    <img data-b7-logo="horizontal" src="packages/design/src/assets/logos/beskar7-horizontal-color-light.svg" alt="Beskar7">
+    <button class="b7-btn b7-btn--secondary b7-btn--sm" type="button" data-b7-theme-toggle>Dark theme</button>
+  </div>
   <h1 class="b7-h1">Beskar7 design system</h1>
-  <ul>
-    <li><a href="Beskar7%20-%20Foundations.html">Foundations</a>: logo, colour, host status, type, space, components, voice</li>
-    <li><a href="docs/brand-book.md">Brand book</a></li>
-    <li><a href="packages/design/tokens.json">tokens.json</a>, the source of truth</li>
-  </ul>
+  <p class="b7-lead intro">Tokens, type, the status plate and the b7- classes, and the screens built from them. The site, docs, console and slides below are proposals: Beskar7 has no website or console yet.</p>
+
+  <section>
+    <h2 class="b7-overline">Foundations</h2>
+    <ul>
+      <li><a href="Beskar7%20-%20Foundations.html"><strong>Foundations</strong><span>Logo, colour, host status, type, space, components, voice</span></a></li>
+      <li><a href="Beskar7%20-%20Naming.html"><strong>Naming</strong><span>Beskar7 and beskar7, kinds and states as the API writes them, before and after</span></a></li>
+      <li><a href="docs/brand-book.md"><strong>Brand book</strong><span>The rules in prose</span></a></li>
+      <li><a href="packages/design/tokens.json"><strong>tokens.json</strong><span>The source of truth</span></a></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 class="b7-overline">Screens</h2>
+    <ul>
+      <li><a href="Beskar7%20-%20Homepage.html"><strong>Homepage</strong><span>The project site, proposed for GitHub Pages</span></a></li>
+      <li><a href="Beskar7%20Docs%20-%20Product%20Page.html"><strong>Docs</strong><span>Docs landing: quick start and the five custom resources</span></a></li>
+      <li><a href="Beskar7%20Console%20-%20Hosts.html"><strong>Console: Hosts</strong><span>PhysicalHosts table, filters, stat tiles and bulk actions</span></a></li>
+      <li><a href="Beskar7%20Console%20-%20Host%20Detail.html"><strong>Console: Host detail</strong><span>One host: phases, inspection report, conditions, BMC</span></a></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 class="b7-overline">Talks</h2>
+    <ul>
+      <li><a href="Beskar7%20-%20Talk%20Deck.html"><strong>Talk deck</strong><span>1920 × 1080 slide template, light theme</span></a></li>
+      <li><a href="Beskar7%20-%20Presentations.html"><strong>Presentations</strong><span>Present, export to PDF, build your own talk</span></a></li>
+    </ul>
+  </section>
 </main>
+<script>
+  // Theme toggle: an explicit choice on <html> wins over the system setting; logos follow the theme.
+  (() => {
+    const root = document.documentElement, mq = matchMedia('(prefers-color-scheme: dark)');
+    const dark = () => root.dataset.theme ? root.dataset.theme === 'dark' : mq.matches;
+    const sync = () => {
+      for (const b of document.querySelectorAll('[data-b7-theme-toggle]')) b.textContent = dark() ? 'Light theme' : 'Dark theme';
+      for (const img of document.querySelectorAll('img[data-b7-logo]')) img.src = `packages/design/src/assets/logos/beskar7-${img.dataset.b7Logo}-color-${dark() ? 'dark' : 'light'}.svg`;
+    };
+    document.addEventListener('click', e => { if (e.target.closest('[data-b7-theme-toggle]')) { root.dataset.theme = dark() ? 'light' : 'dark'; sync(); } });
+    mq.addEventListener('change', sync);
+    sync();
+  })();
+</script>
 </body>
 </html>

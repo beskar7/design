@@ -1,0 +1,179 @@
+/* The base every Beskar7 surface shares. Deliberately small: a host app that
+   already resets its page loses nothing by including it twice. */
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--line);
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-stretch: var(--font-stretch-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  a {
+    color: var(--link);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-line);
+    outline-offset: 2px;
+  }
+
+  /* Tailwind v4's preflight dropped the pointer on buttons; the console and docs keep it. */
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}
+
+/* Width steps from Archivo's wdth axis: headings run semi-expanded. */
+@layer utilities {
+  .stretch-display {
+    font-stretch: var(--font-stretch-display);
+  }
+  .stretch-heading {
+    font-stretch: var(--font-stretch-heading);
+  }
+  .stretch-body {
+    font-stretch: var(--font-stretch-body);
+  }
+
+  .animate-fade-up {
+    animation: b7-fade-up var(--duration-slow) var(--ease-out) both;
+  }
+  .animate-fade-in {
+    animation: b7-fade-in var(--duration-base) var(--ease-out) both;
+  }
+  .animate-fade-out {
+    animation: b7-fade-out var(--duration-fast) var(--ease-out) both;
+  }
+  .animate-pulse-plate {
+    animation: b7-pulse calc(1400ms * var(--duration-scale)) var(--ease-out) infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .animate-fade-up,
+    .animate-fade-in,
+    .animate-fade-out,
+    .animate-pulse-plate {
+      animation: none;
+    }
+  }
+}
+
+@keyframes b7-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+@keyframes b7-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes b7-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes b7-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* Plate motion (PlateStack). A plate drops onto the one below and settles;
+   transform and opacity only. Reduced motion shows the stack at rest. */
+.plate-drop {
+  animation: b7-plate-drop var(--duration-slow) var(--ease-out) both;
+  animation-delay: var(--plate-delay, 0ms);
+}
+.plate-cycle {
+  animation: b7-plate-cycle calc(var(--duration-slow) * 6) var(--ease-out) infinite;
+  animation-delay: var(--plate-delay, 0ms);
+}
+@keyframes b7-plate-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes b7-plate-cycle {
+  0% {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  18%,
+  70% {
+    opacity: 1;
+    transform: none;
+  }
+  88%,
+  100% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .plate-drop,
+  .plate-cycle {
+    animation: none;
+  }
+}
+
+/* Logo color="auto": both colourways are in the page and the theme shows one.
+   Custom properties inherit from the nearest [data-theme], so a dark section
+   inside a light page (or the reverse) shows the right logo. */
+:root,
+[data-theme="light"] {
+  --b7-logo-light: block;
+  --b7-logo-dark: none;
+}
+[data-theme="dark"] {
+  --b7-logo-light: none;
+  --b7-logo-dark: block;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --b7-logo-light: none;
+    --b7-logo-dark: block;
+  }
+}
+.b7-logo-light {
+  display: var(--b7-logo-light, block);
+}
+.b7-logo-dark {
+  display: var(--b7-logo-dark, none);
+}

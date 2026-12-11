@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beskar7 Homepage</title>
+<meta name="description" content="Beskar7 is a Cluster API infrastructure provider for bare-metal hosts: Redfish power control, iPXE boot, hardware inspection and a digest-pinned disk image.">
+<link rel="stylesheet" href="packages/design/src/assets/fonts/fonts.css">
+<link rel="stylesheet" href="packages/design/tokens.css">
+<link rel="stylesheet" href="packages/design/src/styles/components.css">
+<style>
+  /* Proposal for the GitHub Pages site. One reading width, bands separated by hairlines, no imagery but the mark. */
+  html, body { margin: 0; }
+  body { background: var(--bg); }
+  * { box-sizing: border-box; }
+  .wrap { max-width: var(--page-max); margin: 0 auto; padding: 0 max(16px, var(--space-48)); }
+  .proposal { background: var(--raised); color: var(--sub); font-size: var(--text-min); font-family: var(--font-mono); text-align: center; padding: var(--space-8) 16px; }
+
+  .top { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--space-16); height: 64px; }
+  .top img { height: 28px; width: auto; display: block; }
+  .top nav { display: flex; align-items: center; gap: var(--space-24); }
+  .top nav a { color: var(--sub); text-decoration: none; font-size: var(--text-label); font-weight: var(--text-label-weight); }
+  .top nav a:hover { color: var(--ink); }
+
+  .hero { padding: var(--space-96) 0 var(--space-64); border-bottom: 1px solid var(--line); }
+  .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--space-64); align-items: center; }
+  .hero-copy { display: grid; gap: var(--space-24); }
+  .hero-copy .b7-lead { margin: 0; max-width: 34rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--space-12); }
+  /* components.css styles every .b7 a as a link, which outranks .b7-btn on an <a>; restore the button look. */
+  .b7 a.b7-btn { text-decoration: none; }
+  .b7 a.b7-btn--primary { color: var(--on-accent); }
+  .b7 a.b7-btn--secondary { color: var(--ink); }
+  .facts { display: flex; flex-wrap: wrap; gap: var(--space-8) var(--space-16); font-family: var(--font-mono); font-size: var(--text-min); color: var(--muted); }
+
+  section.band { padding: var(--space-96) 0; border-bottom: 1px solid var(--line); }
+  .band-head { display: grid; gap: var(--space-12); max-width: 44rem; margin-bottom: var(--space-48); }
+  .band-head p { margin: 0; color: var(--sub); }
+
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; counter-reset: b7-step; }
+  .steps li { background: var(--surface); border: 1px solid var(--line); padding: var(--space-24) var(--space-16); display: grid; gap: var(--space-8); align-content: start; counter-increment: b7-step; }
+  .steps li::before { content: "0" counter(b7-step); font-family: var(--font-mono); font-size: var(--text-min); color: var(--muted); }
+  .steps li:last-child { border-color: var(--accent-line); }
+  .steps h3 { margin: 0; font-size: var(--text-h3); font-weight: var(--text-h3-weight); font-stretch: var(--text-h3-stretch); letter-spacing: var(--text-h3-tracking); line-height: var(--text-h3-line-height); }
+  .steps p { margin: 0; color: var(--sub); font-size: var(--text-label); }
+  .steps .b7-status { margin-top: var(--space-8); }
+
+  .grid { display: grid; gap: var(--space-16); grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+  .point { display: grid; gap: var(--space-8); align-content: start; }
+  .point h3 { margin: 0; }
+  .point p { margin: 0; color: var(--sub); font-size: var(--text-label); }
+
+  .start { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: var(--space-48); align-items: start; }
+  .start ol { margin: 0; padding-left: 1.2em; display: grid; gap: var(--space-16); color: var(--sub); }
+  .start ol strong { color: var(--ink); font-weight: var(--font-weight-semibold); }
+  .stack { display: grid; gap: var(--space-16); }
+
+  footer { padding: var(--space-48) 0 var(--space-64); }
+  footer .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-32); align-items: start; }
+  footer img { height: 24px; width: auto; display: block; }
+  footer p { margin: var(--space-12) 0 0; color: var(--muted); font-size: var(--text-label); max-width: 30rem; }
+  .foot-links { display: grid; grid-template-columns: repeat(3, auto); gap: var(--space-8) var(--space-32); }
+  .foot-links a { color: var(--sub); text-decoration: none; font-size: var(--text-label); }
+  .foot-links a:hover { color: var(--ink); }
+
+  @media (max-width: 960px) {
+    .hero .wrap, .start { grid-template-columns: minmax(0, 1fr); gap: var(--space-48); }
+    .steps { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .top nav a.hide-sm { display: none; }
+    .hero { padding: var(--space-48) 0; }
+    section.band { padding: var(--space-64) 0; }
+    .b7-display { font-size: var(--text-h1); }
+    .b7-h1 { font-size: var(--text-h2); }
+    footer .wrap { grid-template-columns: minmax(0, 1fr); }
+    .foot-links { grid-template-columns: repeat(2, auto); justify-content: start; }
+  }
+</style>
+</head>
+<body class="b7">
+<div class="proposal">Proposal for the Beskar7 GitHub Pages site. The beskar7.io domain does not exist.</div>
+
+<header class="top">
+  <div class="wrap">
+    <a href="#" aria-label="Beskar7 home"><img data-b7-logo="horizontal" src="packages/design/src/assets/logos/beskar7-horizontal-color-light.svg" alt="Beskar7"></a>
+    <nav aria-label="Site">
+      <a class="hide-sm" href="#how">How it works</a>
+      <a class="hide-sm" href="#capi">Cluster API</a>
+      <a class="hide-sm" href="Beskar7%20Docs%20-%20Product%20Page.html">Docs</a>
+      <a class="hide-sm" href="https://github.com/beskar7/beskar7">GitHub</a>
+      <button class="b7-btn b7-btn--secondary b7-btn--sm" type="button" data-b7-theme-toggle>Dark theme</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <span class="b7-overline">Cluster API infrastructure provider · v0.13.0</span>
+        <h1 class="b7-display">Bare-metal hosts as Cluster API machines</h1>
+        <p class="b7-lead">Beskar7 powers a server on over Redfish, network-boots an inspector with iPXE, checks the hardware it reports, and writes a digest-pinned disk image. The host joins your cluster as a Machine.</p>
+        <div class="actions">
+          <a class="b7-btn b7-btn--primary b7-btn--lg" href="#start">Get started</a>
+          <a class="b7-btn b7-btn--secondary b7-btn--lg" href="Beskar7%20Docs%20-%20Product%20Page.html">Read the docs</a>
+        </div>
+        <div class="facts"><span>Apache-2.0</span><span>Any Redfish BMC</span><span>infrastructure.cluster.x-k8s.io/v1beta2</span></div>
+      </div>
+      <div class="b7-terminal" aria-label="Terminal: a PhysicalHost moving to Ready">
+        <div class="b7-terminal__bar">capi-system · kubectl</div>
+<pre><span class="b7-prompt">$ </span>kubectl apply -f bmh-r12-04.yaml
+physicalhost.infrastructure.cluster.x-k8s.io/bmh-r12-04 created
+<span class="b7-prompt">$ </span>kubectl get physicalhost bmh-r12-04 -w
+NAME         STATE        READY   AGE
+bmh-r12-04                false   1s
+bmh-r12-04   Available    true    4s
+<span class="b7-comment"># a Beskar7Machine claims the host</span>
+bmh-r12-04   InUse        true    2m
+bmh-r12-04   Inspecting   true    2m
+bmh-r12-04   Deploying    true    5m
+bmh-r12-04   Ready        true    11m</pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="how">
+    <div class="wrap">
+      <div class="band-head">
+        <span class="b7-overline">How it works</span>
+        <h2 class="b7-h1">Five steps, one code path</h2>
+        <p>Beskar7 uses only the Redfish calls every compliant BMC supports: power and a one-time network boot. Everything else happens on the host, in the inspector.</p>
+      </div>
+      <ol class="steps">
+        <li><h3>Redfish</h3><p>A Beskar7Machine claims an Available PhysicalHost, sets a one-time PXE boot and powers it on.</p><span class="b7-status b7-tone-claimed">InUse</span></li>
+        <li><h3>iPXE</h3><p>The host boots the beskar7-inspector kernel and initrd from your boot server over the network.</p><span class="b7-status b7-tone-progress">Inspecting</span></li>
+        <li><h3>Inspect</h3><p>The inspector reports CPUs, memory, disks and NICs. The controller checks them against hardwareRequirements.</p><span class="b7-status b7-tone-progress">Inspecting</span></li>
+        <li><h3>Image write</h3><p>The inspector streams the whole-disk image, verifies it against targetImageDigest and writes the target disk.</p><span class="b7-status b7-tone-progress">Deploying</span></li>
+        <li><h3>Ready</h3><p>The host reboots into its OS and joins the cluster. Beskar7 sets the providerID b7://capi-system/bmh-r12-04.</p><span class="b7-status b7-tone-ready">Ready</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" id="capi">
+    <div class="wrap">
+      <div class="band-head">
+        <span class="b7-overline">Cluster API conformance</span>
+        <h2 class="b7-h1">Behaves like every other provider</h2>
+        <p>Beskar7 follows the Cluster API v1beta2 provider contract, so clusterctl, ClusterClass and the control-plane providers work with it unchanged.</p>
+      </div>
+      <div class="grid">
+        <div class="b7-card point"><h3 class="b7-h3">Pause and move</h3><p>Honours Cluster.spec.paused and the cluster.x-k8s.io/paused annotation. Every owned object carries the cluster-name label, so clusterctl move takes hosts and machines along.</p></div>
+        <div class="b7-card point"><h3 class="b7-h3">Bootstrap data</h3><p>Reads the Machine's bootstrap Secret and serves it to the inspector over an authenticated callback. A missing Secret is a terminal BootstrapDataUnavailable failure, not an endless retry.</p></div>
+        <div class="b7-card point"><h3 class="b7-h3">Provisioned, then Ready</h3><p>Sets status.initialization.provisioned and the providerID only once the host has booted its OS, not at claim.</p></div>
+        <div class="b7-card point"><h3 class="b7-h3">Failure domains</h3><p>Beskar7Cluster publishes zones from the topology.kubernetes.io/zone label. A claim never reaches outside the Machine's failure domain.</p></div>
+        <div class="b7-card point"><h3 class="b7-h3">Terminal failures are conditions</h3><p>A failed run sets InfrastructureReady=False with the reason, which Cluster API mirrors into the Machine.</p></div>
+        <div class="b7-card point"><h3 class="b7-h3">Templates and ClusterClass</h3><p>Beskar7MachineTemplate and Beskar7ClusterTemplate let KubeadmControlPlane, MachineDeployments and topology-managed clusters stamp out machines.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="start">
+    <div class="wrap start">
+      <div class="stack">
+        <span class="b7-overline">Get started</span>
+        <h2 class="b7-h1">Install with clusterctl</h2>
+        <ol>
+          <li><strong>Prepare the network.</strong> DHCP and iPXE on the provisioning network, and an HTTP server for the inspector and your OS image.</li>
+          <li><strong>Declare the provider.</strong> Until Beskar7 is in clusterctl's built-in list, add it to ~/.cluster-api/clusterctl.yaml.</li>
+          <li><strong>Initialise.</strong> clusterctl installs cert-manager, the core providers and Beskar7.</li>
+          <li><strong>Enrol hosts.</strong> One PhysicalHost per server, with its BMC address and a credentials Secret.</li>
+        </ol>
+        <div class="actions"><a class="b7-btn b7-btn--secondary" href="Beskar7%20Docs%20-%20Product%20Page.html#quick-start">Full quick start</a></div>
+      </div>
+      <div class="stack">
+        <div class="b7-terminal">
+          <div class="b7-terminal__bar">~/.cluster-api/clusterctl.yaml</div>
+<pre>providers:
+  - name: beskar7
+    type: InfrastructureProvider
+    url: https://github.com/beskar7/beskar7/releases/latest/infrastructure-components.yaml</pre>
+        </div>
+        <div class="b7-terminal">
+          <div class="b7-terminal__bar">management cluster · clusterctl</div>
+<pre><span class="b7-prompt">$ </span>clusterctl init --infrastructure beskar7
+<span class="b7-comment"># pin a release with beskar7:v0.13.0</span>
+<span class="b7-prompt">$ </span>kubectl get pods -n capb7-system</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <img data-b7-logo="horizontal" src="packages/design/src/assets/logos/beskar7-horizontal-color-light.svg" alt="Beskar7">
+      <p>Beskar7 is open source under the Apache License 2.0. It has been validated against emulated BMCs and the DMTF Redfish mockup; pilot on your hardware before committing a fleet.</p>
+    </div>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="Beskar7%20Docs%20-%20Product%20Page.html">Docs</a>
+      <a href="https://github.com/beskar7/beskar7">Source</a>
+      <a href="https://github.com/beskar7/beskar7-inspector">Inspector</a>
+      <a href="https://github.com/beskar7/beskar7/releases">Releases</a>
+      <a href="https://cluster-api.sigs.k8s.io">Cluster API</a>
+      <a href="Beskar7%20-%20Foundations.html">Design system</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  // Theme toggle: an explicit choice on <html> wins over the system setting; logos follow the theme.
+  (() => {
+    const root = document.documentElement, mq = matchMedia('(prefers-color-scheme: dark)');
+    const dark = () => root.dataset.theme ? root.dataset.theme === 'dark' : mq.matches;
+    const sync = () => {
+      for (const b of document.querySelectorAll('[data-b7-theme-toggle]')) b.textContent = dark() ? 'Light theme' : 'Dark theme';
+      for (const img of document.querySelectorAll('img[data-b7-logo]')) img.src = `packages/design/src/assets/logos/beskar7-${img.dataset.b7Logo}-color-${dark() ? 'dark' : 'light'}.svg`;
+    };
+    document.addEventListener('click', e => { if (e.target.closest('[data-b7-theme-toggle]')) { root.dataset.theme = dark() ? 'light' : 'dark'; sync(); } });
+    mq.addEventListener('change', sync);
+    sync();
+  })();
+</script>
+</body>
+</html>

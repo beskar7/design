@@ -1,0 +1,19 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Boxes, Cpu, HardDrive, Network, Power, RefreshCw, Server, ShieldCheck, Terminal } from "lucide-react";
+
+<Meta title="Foundations/Icons" />
+
+# Icons
+
+Icons are [Lucide](https://lucide.dev) (`lucide-react`), the set the components use: 1.5–2px strokes on a 24px grid, which sits well beside Archivo. 16px in controls (`size-4`), 20px in navigation, colour from the text they sit with (`currentColor`).
+
+<div className="flex flex-wrap gap-6 text-ink">
+  <Server aria-label="Server" /> <HardDrive aria-label="Disk" /> <Cpu aria-label="CPU" /> <Network aria-label="Network" /> <Power aria-label="Power" /> <RefreshCw aria-label="Re-run" /> <ShieldCheck aria-label="Verified" /> <Terminal aria-label="Terminal" /> <Boxes aria-label="Cluster" />
+</div>
+
+## Rules
+
+- A decorative icon gets `aria-hidden="true"`; an icon-only button gets an `aria-label`.
+- Status is never an icon: it is the plate beside the state's name.
+- One set only. Do not mix Lucide with another library.
+- Suggested meanings: `Server` a PhysicalHost, `Boxes` a cluster, `HardDrive` a disk, `Cpu` the inspection report, `Network` NICs and boot MACs, `Power` power state, `RefreshCw` re-run.

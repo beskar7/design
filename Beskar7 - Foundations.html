@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Beskar7 Foundations</title>
-<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="packages/design/src/assets/fonts/fonts.css">
 <link rel="stylesheet" href="packages/design/tokens.css">
 <link rel="stylesheet" href="packages/design/src/styles/components.css">
 <style>
@@ -17,9 +17,9 @@
   .rail nav a { color: var(--sub); text-decoration: none; font-size: var(--text-label); padding: var(--space-4) 0; }
   .rail nav a:hover { color: var(--ink); }
   .rail img { width: 150px; height: auto; }
-  main { padding: var(--space-48) max(16px, var(--space-48)); display: grid; gap: var(--space-96); min-width: 0; }
+  main { padding: var(--space-48) max(16px, var(--space-48)); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-96); min-width: 0; }
   section { display: grid; gap: var(--space-24); min-width: 0; }
-  .intro { display: grid; gap: var(--space-16); max-width: 46rem; }
+  .intro { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-16); max-width: 46rem; }
   .prose { max-width: 42rem; color: var(--sub); margin: 0; }
   .grid { display: grid; gap: var(--space-16); grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); }
   .grid--marks { grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr)); }
@@ -65,6 +65,7 @@
     main { padding: var(--space-32) 16px; gap: var(--space-64); }
     .specimen { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
     .ramp { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+    .b7-display { font-size: clamp(36px, 11vw, 72px); }
   }
 </style>
 </head>
@@ -72,8 +73,8 @@
 <div class="shell">
   <aside class="rail">
     <picture>
-      <source srcset="assets/logos/beskar7-horizontal-color-dark.svg" media="(prefers-color-scheme: dark)">
-      <img id="rail-logo" src="assets/logos/beskar7-horizontal-color-light.svg" alt="Beskar7">
+      <source srcset="packages/design/src/assets/logos/beskar7-horizontal-color-dark.svg" media="(prefers-color-scheme: dark)">
+      <img id="rail-logo" src="packages/design/src/assets/logos/beskar7-horizontal-color-light.svg" alt="Beskar7">
     </picture>
     <nav aria-label="Sections">
       <a href="#logo">Logo</a>
@@ -100,18 +101,18 @@
       <h2 class="b7-h1">Three plates, stacked</h2>
       <p class="prose">The mark is an isometric stack of beskar plates: a notched top plate over two chevrons, the lower faces of the plates beneath. It reads as hardware racked in a row, and as a machine being built layer by layer. The colour mark sits on void or on the top-plate canvas; everywhere else use the one-colour versions.</p>
       <div class="grid grid--marks">
-        <figure class="stack" style="margin:0"><div class="logo-tile on-void"><img src="assets/logos/beskar7-mark-color-dark.svg" alt="Beskar7 mark on void"></div><figcaption class="caption">beskar7-mark-color-dark.svg</figcaption></figure>
-        <figure class="stack" style="margin:0"><div class="logo-tile on-plate"><img src="assets/logos/beskar7-mark-color-light.svg" alt="Beskar7 mark on the light canvas"></div><figcaption class="caption">beskar7-mark-color-light.svg</figcaption></figure>
-        <figure class="stack" style="margin:0"><div class="logo-tile on-forge"><img src="assets/logos/beskar7-mark-black.svg" alt="One-colour Beskar7 mark on forge amber"></div><figcaption class="caption">beskar7-mark-black.svg on forge</figcaption></figure>
-        <figure class="stack" style="margin:0"><div class="logo-tile on-void"><img src="assets/logos/beskar7-mark-white.svg" alt="One-colour white Beskar7 mark"></div><figcaption class="caption">beskar7-mark-white.svg</figcaption></figure>
+        <figure class="stack" style="margin:0"><div class="logo-tile on-void"><img src="packages/design/src/assets/logos/beskar7-mark-color-dark.svg" alt="Beskar7 mark on void"></div><figcaption class="caption">beskar7-mark-color-dark.svg</figcaption></figure>
+        <figure class="stack" style="margin:0"><div class="logo-tile on-plate"><img src="packages/design/src/assets/logos/beskar7-mark-color-light.svg" alt="Beskar7 mark on the light canvas"></div><figcaption class="caption">beskar7-mark-color-light.svg</figcaption></figure>
+        <figure class="stack" style="margin:0"><div class="logo-tile on-forge"><img src="packages/design/src/assets/logos/beskar7-mark-black.svg" alt="One-colour Beskar7 mark on forge amber"></div><figcaption class="caption">beskar7-mark-black.svg on forge</figcaption></figure>
+        <figure class="stack" style="margin:0"><div class="logo-tile on-void"><img src="packages/design/src/assets/logos/beskar7-mark-white.svg" alt="One-colour white Beskar7 mark"></div><figcaption class="caption">beskar7-mark-white.svg</figcaption></figure>
       </div>
       <div class="grid grid--lockups">
-        <figure class="stack" style="margin:0"><div class="logo-tile on-void"><img src="assets/logos/beskar7-horizontal-color-dark.svg" alt="Horizontal Beskar7 logo on void"></div><figcaption class="caption">beskar7-horizontal-color-dark.svg</figcaption></figure>
-        <figure class="stack" style="margin:0"><div class="logo-tile on-plate"><img src="assets/logos/beskar7-horizontal-color-light.svg" alt="Horizontal Beskar7 logo on the light canvas"></div><figcaption class="caption">beskar7-horizontal-color-light.svg</figcaption></figure>
+        <figure class="stack" style="margin:0"><div class="logo-tile on-void"><img src="packages/design/src/assets/logos/beskar7-horizontal-color-dark.svg" alt="Horizontal Beskar7 logo on void"></div><figcaption class="caption">beskar7-horizontal-color-dark.svg</figcaption></figure>
+        <figure class="stack" style="margin:0"><div class="logo-tile on-plate"><img src="packages/design/src/assets/logos/beskar7-horizontal-color-light.svg" alt="Horizontal Beskar7 logo on the light canvas"></div><figcaption class="caption">beskar7-horizontal-color-light.svg</figcaption></figure>
       </div>
       <div class="rules">
         <div class="rule b7-tone-ready"><span class="b7-overline">Do</span><p class="prose">Keep clear space of one plate thickness (the height of a chevron) on every side. Minimum size: 20px tall for the mark, 96px wide for the horizontal logo.</p></div>
-        <div class="rule b7-tone-ready"><span class="b7-overline">Do</span><p class="prose">Write the name Beskar7 in text: capital B, no space before the 7. The wordmark is lower-case <span class="b7-code">beskar7</span>, as the command and the repository are.</p></div>
+        <div class="rule b7-tone-ready"><span class="b7-overline">Do</span><p class="prose">Write the name Beskar7 in text: capital B, no space before the 7. Two wordmarks ship until the maintainers pick one: lower-case <span class="b7-code">beskar7</span>, as the command is, and capital-B Beskar7 (the <span class="b7-code">-capital</span> files).</p></div>
         <div class="rule b7-tone-error"><span class="b7-overline">Don't</span><p class="prose">Recolour single plates, add amber to the mark, rotate it off the isometric axis, outline it or set it on a photo. Amber is for actions; the mark stays steel.</p></div>
       </div>
     </section>
@@ -321,7 +322,7 @@ bmh-r12-03   Available    rack-b                   14d
   const sync = () => {
     btn.textContent = dark() ? 'Light theme' : 'Dark theme';
     logo.parentElement.querySelector('source').media = root.dataset.theme ? 'not all' : '(prefers-color-scheme: dark)';
-    logo.src = `assets/logos/beskar7-horizontal-color-${dark() ? 'dark' : 'light'}.svg`;
+    logo.src = `packages/design/src/assets/logos/beskar7-horizontal-color-${dark() ? 'dark' : 'light'}.svg`;
   };
   btn.addEventListener('click', () => { root.dataset.theme = dark() ? 'light' : 'dark'; sync(); });
   sync();

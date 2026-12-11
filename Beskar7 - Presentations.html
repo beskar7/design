@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beskar7 Presentations</title>
+<link rel="stylesheet" href="packages/design/src/assets/fonts/fonts.css">
+<link rel="stylesheet" href="packages/design/tokens.css">
+<link rel="stylesheet" href="packages/design/src/styles/components.css">
+<style>
+  html, body { margin: 0; }
+  body { background: var(--bg); }
+  * { box-sizing: border-box; }
+  /* .b7-code is 0.92em; inside 13px label text that is under the 12px floor. */
+  .b7-code { font-size: max(0.92em, var(--text-min)); }
+  .b7 a.b7-btn { text-decoration: none; }
+  .b7 a.b7-btn--primary { color: var(--on-accent); }
+  .b7 a.b7-btn--secondary { color: var(--ink); }
+  .top { border-bottom: 1px solid var(--line); }
+  .wrap { max-width: var(--page-max); margin: 0 auto; padding: 0 max(16px, var(--space-48)); }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--space-16); height: 64px; }
+  .top img { height: 26px; width: auto; display: block; }
+  .hero { padding: var(--space-64) 0; border-bottom: 1px solid var(--line); }
+  .hero .wrap { display: grid; gap: var(--space-24); }
+  .hero .b7-lead { margin: 0; max-width: 40rem; }
+  .row { display: flex; flex-wrap: wrap; gap: var(--space-12); }
+  section { padding: var(--space-64) 0; border-bottom: 1px solid var(--line); }
+  section .wrap { display: grid; gap: var(--space-24); }
+  .prose { margin: 0; color: var(--sub); max-width: 44rem; }
+  .cols { display: grid; gap: var(--space-16); grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); align-items: start; }
+  .keys th:first-child, .keys td:first-child { width: 40%; }
+  kbd { font-family: var(--font-mono); font-size: var(--text-min); padding: 1px 6px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--raised); color: var(--ink); }
+  .steps { margin: 0; padding-left: 1.2em; display: grid; gap: var(--space-16); color: var(--sub); max-width: 46rem; }
+  .steps strong { color: var(--ink); }
+  .slides { display: grid; gap: var(--space-12); grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+  .slides .b7-card { display: grid; gap: var(--space-8); padding: var(--space-16); }
+  .slides .b7-card p { margin: 0; color: var(--sub); font-size: var(--text-label); }
+  .rules { display: grid; gap: var(--space-16); grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+  .rules p { margin: var(--space-8) 0 0; color: var(--sub); font-size: var(--text-label); }
+  footer { padding: var(--space-32) 0 var(--space-48); color: var(--muted); font-size: var(--text-min); }
+  @media (max-width: 640px) { .b7-display { font-size: var(--text-h1); } .b7-h1 { font-size: var(--text-h2); } }
+</style>
+</head>
+<body class="b7">
+<header class="top">
+  <div class="wrap">
+    <img data-b7-logo="horizontal" src="packages/design/src/assets/logos/beskar7-horizontal-color-light.svg" alt="Beskar7">
+    <button class="b7-btn b7-btn--secondary b7-btn--sm" type="button" data-b7-theme-toggle>Dark theme</button>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <span class="b7-overline">Presentations</span>
+    <h1 class="b7-display">Give a Beskar7 talk</h1>
+    <p class="b7-lead">The talk deck is one HTML file of 1920 × 1080 slides in the light theme. Present it from a browser, export it to PDF, and copy the slides you need for your own talk.</p>
+    <div class="row">
+      <a class="b7-btn b7-btn--primary b7-btn--lg" href="Beskar7%20-%20Talk%20Deck.html">Open the talk deck</a>
+      <a class="b7-btn b7-btn--secondary b7-btn--lg" href="#download">Export to PDF</a>
+    </div>
+  </div>
+</div>
+
+<main>
+  <section id="present">
+    <div class="wrap">
+      <span class="b7-overline">01 · Present</span>
+      <h2 class="b7-h1">From a browser</h2>
+      <p class="prose">Serve the repository and open the deck. Each slide fills the window and snaps into place; press F11 for full screen. The deck needs no network once the page has loaded, because the fonts are self-hosted.</p>
+      <div class="cols">
+        <div class="b7-terminal">
+          <div class="b7-terminal__bar">terminal</div>
+<pre><span class="b7-comment"># from the repository root</span>
+<span class="b7-prompt">$ </span>npm install
+<span class="b7-prompt">$ </span>npm run serve
+http://localhost:4173
+<span class="b7-comment"># then open "Beskar7 - Talk Deck.html"</span></pre>
+        </div>
+        <div class="b7-table-wrap">
+          <table class="b7-table keys">
+            <thead><tr><th>Key</th><th>Does</th></tr></thead>
+            <tbody>
+              <tr><td><kbd>→</kbd> <kbd>↓</kbd> <kbd>Space</kbd> <kbd>PgDn</kbd></td><td>Next slide</td></tr>
+              <tr><td><kbd>←</kbd> <kbd>↑</kbd> <kbd>Shift</kbd>+<kbd>Space</kbd></td><td>Previous slide</td></tr>
+              <tr><td><kbd>Home</kbd> <kbd>End</kbd></td><td>First or last slide</td></tr>
+              <tr><td>Scroll or swipe</td><td>Moves one slide at a time</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="download">
+    <div class="wrap">
+      <span class="b7-overline">02 · Download</span>
+      <h2 class="b7-h1">Export to PDF</h2>
+      <p class="prose"><span class="b7-code">npm run pdf</span> renders the deck in headless Chromium with Playwright, one slide per 1920 × 1080 page, and writes <span class="b7-code">dist/Beskar7 - Talk Deck.pdf</span>. Pass another file to export your own deck. Send the PDF to organisers who need slides in advance; present from the HTML.</p>
+      <div class="b7-terminal">
+        <div class="b7-terminal__bar">terminal</div>
+<pre><span class="b7-prompt">$ </span>npx playwright install chromium   <span class="b7-comment"># once</span>
+<span class="b7-prompt">$ </span>npm run pdf
+dist/Beskar7 - Talk Deck.pdf
+<span class="b7-prompt">$ </span>npm run pdf -- "Beskar7 - My Talk.html"
+dist/Beskar7 - My Talk.pdf</pre>
+      </div>
+      <div class="b7-alert b7-tone-progress"><span class="b7-alert__title">Printing from the browser works too</span><span class="b7-alert__body">The deck sets a 1920 × 1080 page with no margins. In Chrome, choose Save as PDF and turn on Background graphics.</span></div>
+    </div>
+  </section>
+
+  <section id="build">
+    <div class="wrap">
+      <span class="b7-overline">03 · Build a talk</span>
+      <h2 class="b7-h1">Start from the template</h2>
+      <ol class="steps">
+        <li><strong>Copy the file.</strong> Duplicate <span class="b7-code">Beskar7 - Talk Deck.html</span> at the repository root as <span class="b7-code">Beskar7 - &lt;your talk&gt;.html</span>, so it keeps the relative paths to the tokens, fonts and logos. The render tests then check it like every other page.</li>
+        <li><strong>Keep the slides you need.</strong> Each slide is a <span class="b7-code">&lt;div class="frame"&gt;</span> holding one <span class="b7-code">&lt;section class="slide"&gt;</span>. Delete, reorder or duplicate whole frames; the keyboard navigation counts them itself.</li>
+        <li><strong>Replace the content, not the styles.</strong> Change words, commands and states. Paint only with tokens, such as <span class="b7-code">var(--accent)</span>; <span class="b7-code">npm run check:tokens</span> fails a page with a hex colour.</li>
+        <li><strong>Check it.</strong> Run <span class="b7-code">npm test</span> and export the PDF once before the event.</li>
+      </ol>
+      <div class="slides">
+        <div class="b7-card"><span class="b7-label">Title</span><p>Talk title in at most eight words, your name, the event and the date.</p></div>
+        <div class="b7-card"><span class="b7-label">Content list</span><p>Three or four points, one line each where possible.</p></div>
+        <div class="b7-card"><span class="b7-label">Diagram</span><p>Inline SVG painted with tokens: Redfish, iPXE, inspect, image write, Ready.</p></div>
+        <div class="b7-card"><span class="b7-label">Statement</span><p>One idea on forge amber with void ink. Once or twice per talk.</p></div>
+        <div class="b7-card"><span class="b7-label">Terminal</span><p>Six to eleven lines so the back row can read them. Real commands, real output.</p></div>
+        <div class="b7-card"><span class="b7-label">Roadmap</span><p>Now, next, later. Replace it with what is true on the day you speak.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="rules">
+    <div class="wrap">
+      <span class="b7-overline">04 · Rules</span>
+      <h2 class="b7-h1">On every slide</h2>
+      <div class="rules">
+        <div class="b7-card"><span class="b7-label">States as the API writes them</span><p>InUse, not "in use" or "claimed". Inspecting, Deploying, Ready, Error.</p></div>
+        <div class="b7-card"><span class="b7-label">No secrets on screen</span><p>No BMC passwords, tokens or URLs with credentials, not even in a demo namespace. Show the Secret's name only.</p></div>
+        <div class="b7-card"><span class="b7-label">Light theme</span><p>Projectors wash out dark slides. The deck is light only; terminals keep their dark ground.</p></div>
+        <div class="b7-card"><span class="b7-label">No wordplay on the name</span><p>Talk about hosts, machines and clusters. No puns, slogans or references to films or TV series.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">Beskar7 design system · <a href="index.html">all pages</a></div></footer>
+
+<script>
+  // Theme toggle: an explicit choice on <html> wins over the system setting; logos follow the theme.
+  (() => {
+    const root = document.documentElement, mq = matchMedia('(prefers-color-scheme: dark)');
+    const dark = () => root.dataset.theme ? root.dataset.theme === 'dark' : mq.matches;
+    const sync = () => {
+      for (const b of document.querySelectorAll('[data-b7-theme-toggle]')) b.textContent = dark() ? 'Light theme' : 'Dark theme';
+      for (const img of document.querySelectorAll('img[data-b7-logo]')) img.src = `packages/design/src/assets/logos/beskar7-${img.dataset.b7Logo}-color-${dark() ? 'dark' : 'light'}.svg`;
+    };
+    document.addEventListener('click', e => { if (e.target.closest('[data-b7-theme-toggle]')) { root.dataset.theme = dark() ? 'light' : 'dark'; sync(); } });
+    mq.addEventListener('change', sync);
+    sync();
+  })();
+</script>
+</body>
+</html>

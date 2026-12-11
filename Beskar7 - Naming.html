@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beskar7 Naming</title>
+<link rel="stylesheet" href="packages/design/src/assets/fonts/fonts.css">
+<link rel="stylesheet" href="packages/design/tokens.css">
+<link rel="stylesheet" href="packages/design/src/styles/components.css">
+<style>
+  html, body { margin: 0; }
+  body { background: var(--bg); }
+  * { box-sizing: border-box; }
+  /* .b7-code is 0.92em; inside 13px label text that is under the 12px floor. */
+  .b7-code { font-size: max(0.92em, var(--text-min)); }
+  .top { border-bottom: 1px solid var(--line); }
+  .wrap { max-width: 64rem; margin: 0 auto; padding: 0 max(16px, var(--space-48)); }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--space-16); height: 64px; }
+  .top img { height: 26px; width: auto; display: block; }
+  main .wrap { display: grid; gap: var(--space-64); padding-top: var(--space-64); padding-bottom: var(--space-96); }
+  header.intro { display: grid; gap: var(--space-16); }
+  header.intro p { margin: 0; }
+  section { display: grid; gap: var(--space-24); min-width: 0; }
+  .prose { margin: 0; color: var(--sub); max-width: 44rem; }
+  .names { display: grid; gap: var(--space-16); grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+  .name { display: grid; gap: var(--space-12); align-content: start; }
+  .name .sample { font-size: var(--text-h2); font-weight: var(--text-h2-weight); font-stretch: var(--text-h2-stretch); letter-spacing: var(--text-h2-tracking); line-height: 1.1; }
+  .name .sample.mono { font-family: var(--font-mono); font-weight: var(--font-weight-medium); letter-spacing: 0; font-stretch: 100%; }
+  .name p { margin: 0; color: var(--sub); font-size: var(--text-label); }
+  .wordmark { display: grid; place-items: center; min-height: 120px; background: var(--inner); border-radius: var(--radius-base); }
+  .wordmark img { width: 200px; height: auto; }
+  .b7-table td { vertical-align: top; }
+  .b7-table td:first-child { white-space: nowrap; }
+  .b7-table td .b7-status { margin-right: var(--space-12); }
+  .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-12); }
+  .ba { border: 1px solid var(--line); border-radius: var(--radius-base); background: var(--surface); padding: var(--space-16); display: grid; gap: var(--space-8); align-content: start; }
+  .ba p { margin: 0; font-size: var(--text-body); }
+  .ba--before { background: var(--inner); }
+  .ba--before p { color: var(--sub); text-decoration: line-through; text-decoration-color: var(--status-error); }
+  .ba .why { font-size: var(--text-label); color: var(--muted); text-decoration: none; }
+  .list { display: grid; gap: var(--space-24); }
+  .rules { display: grid; gap: var(--space-16); grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+  .rules p { margin: var(--space-8) 0 0; color: var(--sub); font-size: var(--text-label); }
+  @media (max-width: 640px) {
+    .pair { grid-template-columns: minmax(0, 1fr); }
+    .b7-display { font-size: var(--text-h1); }
+    .b7-h1 { font-size: var(--text-h2); }
+  }
+</style>
+</head>
+<body class="b7">
+<header class="top">
+  <div class="wrap">
+    <img data-b7-logo="horizontal" src="packages/design/src/assets/logos/beskar7-horizontal-color-light.svg" alt="Beskar7">
+    <button class="b7-btn b7-btn--secondary b7-btn--sm" type="button" data-b7-theme-toggle>Dark theme</button>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <header class="intro">
+      <span class="b7-overline">Naming</span>
+      <h1 class="b7-display">Writing Beskar7</h1>
+      <p class="b7-lead">One name, written two ways, and the API's own words for everything it manages. Use this page when you write docs, release notes, slides, the console or a commit message.</p>
+    </header>
+
+    <section>
+      <span class="b7-overline">01 · The name</span>
+      <h2 class="b7-h1">Beskar7 in text, beskar7 in code</h2>
+      <div class="names">
+        <div class="b7-card name">
+          <span class="sample">Beskar7</span>
+          <p>The project in running text. Capital B, the digit 7, no space and no hyphen. It does not change in headings or at the start of a sentence.</p>
+        </div>
+        <div class="b7-card name">
+          <span class="sample mono">beskar7</span>
+          <p>Anything a machine reads: the repository, the clusterctl provider name, the Helm chart, the image and the CLI. Always lower case, set in mono.</p>
+        </div>
+        <div class="b7-card name">
+          <div class="wordmark"><img data-b7-logo="horizontal" src="packages/design/src/assets/logos/beskar7-horizontal-color-light.svg" alt="The beskar7 wordmark"></div>
+          <p>Two wordmarks ship until the maintainers pick one: lower-case <code class="b7-code">beskar7</code>, like the command, and capital-B Beskar7 (the <code class="b7-code">-capital</code> logo files). Use the logo files; never retype the wordmark in a font.</p>
+        </div>
+      </div>
+      <div class="b7-table-wrap">
+        <table class="b7-table">
+          <thead><tr><th>Where</th><th>Write</th></tr></thead>
+          <tbody>
+            <tr><td>Running text, titles, slides</td><td>Beskar7</td></tr>
+            <tr><td>Repository</td><td class="b7-mono">github.com/beskar7/beskar7</td></tr>
+            <tr><td>clusterctl</td><td class="b7-mono">clusterctl init --infrastructure beskar7</td></tr>
+            <tr><td>Controller namespace</td><td class="b7-mono">capb7-system</td></tr>
+            <tr><td>Inspector</td><td>beskar7-inspector in text, <span class="b7-code">beskar7-inspector</span> as the image and repository</td></tr>
+            <tr><td>Provider ID scheme</td><td class="b7-mono">b7://&lt;namespace&gt;/&lt;name&gt;</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="prose">B7 is the provider ID scheme and the CSS prefix, not a short name for the project. Write Beskar7 in full in text.</p>
+    </section>
+
+    <section>
+      <span class="b7-overline">02 · The API's words</span>
+      <h2 class="b7-h1">Kinds and states as the API writes them</h2>
+      <p class="prose">Kinds are written in their exact PascalCase, never split into words, pluralised with a plain s. States and phases keep the API's spelling and case, in prose and in the UI, so an operator can search for what they read.</p>
+      <div class="b7-table-wrap">
+        <table class="b7-table">
+          <thead><tr><th>Resource</th><th>Values</th></tr></thead>
+          <tbody>
+            <tr><td class="b7-mono">PhysicalHost</td><td>.status.state: <span class="b7-status b7-tone-idle">Available</span> <span class="b7-status b7-tone-claimed">InUse</span> <span class="b7-status b7-tone-progress">Inspecting</span> <span class="b7-status b7-tone-progress">Deploying</span> <span class="b7-status b7-tone-ready">Ready</span> <span class="b7-status b7-tone-error">Error</span> <span class="b7-status b7-tone-unknown">Unknown</span></td></tr>
+            <tr><td class="b7-mono">Beskar7Machine</td><td>.status.phase: <span class="b7-status b7-tone-unknown">Pending</span> <span class="b7-status b7-tone-progress">Inspecting</span> <span class="b7-status b7-tone-progress">Provisioning</span> <span class="b7-status b7-tone-ready">Provisioned</span> <span class="b7-status b7-tone-error">Failed</span></td></tr>
+            <tr><td class="b7-mono">Beskar7MachineTemplate</td><td>No status of its own.</td></tr>
+            <tr><td class="b7-mono">Beskar7Cluster</td><td>.status.ready, .status.initialization.provisioned, .status.failureDomains</td></tr>
+            <tr><td class="b7-mono">Beskar7ClusterTemplate</td><td>No status and no controller.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="prose">Enrolling is defined in the API but the controller never sets it; a new host has no state until it reaches Available or Error. Conditions and reasons are written the same way: <span class="b7-code">RedfishConnectionReady</span>, <span class="b7-code">HostClaimed</span>, <span class="b7-code">BootstrapDataUnavailable</span>.</p>
+    </section>
+
+    <section>
+      <span class="b7-overline">03 · Writing rules</span>
+      <h2 class="b7-h1">Plain and exact</h2>
+      <div class="rules">
+        <div class="b7-card"><span class="b7-label">No wordplay on the name</span><p>No puns, slogans or invented lore built on "Beskar". The name is a name.</p></div>
+        <div class="b7-card"><span class="b7-label">No film or TV references</span><p>No quotes, characters, catchphrases or imagery from any film or TV franchise, in copy, examples, host names or slides.</p></div>
+        <div class="b7-card"><span class="b7-label">Say what happened and what to do</span><p>Errors name the object and the fix. Buttons say what they do. Toasts confirm in the past tense.</p></div>
+        <div class="b7-card"><span class="b7-label">Never show a secret</span><p>Name the Secret; never print a BMC password, a token or a URL with credentials.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <span class="b7-overline">04 · Before and after</span>
+      <h2 class="b7-h1">Examples</h2>
+      <div class="list">
+        <div class="pair">
+          <div class="ba ba--before"><span class="b7-overline">Before</span><p>Install beskar 7 with clusterctl.</p></div>
+          <div class="ba"><span class="b7-overline">After</span><p>Install Beskar7 with <span class="b7-code">clusterctl init --infrastructure beskar7</span>.</p><span class="why">One word in text; the command lower case.</span></div>
+        </div>
+        <div class="pair">
+          <div class="ba ba--before"><span class="b7-overline">Before</span><p>The physical host is claimed and being inspected.</p></div>
+          <div class="ba"><span class="b7-overline">After</span><p>The PhysicalHost is InUse, then Inspecting.</p><span class="why">The kind and the states as the API writes them.</span></div>
+        </div>
+        <div class="pair">
+          <div class="ba ba--before"><span class="b7-overline">Before</span><p>Forged in steel: your servers, armoured for Kubernetes.</p></div>
+          <div class="ba"><span class="b7-overline">After</span><p>Beskar7 provisions bare-metal hosts as Cluster API machines.</p><span class="why">Say what it does; no wordplay on the name.</span></div>
+        </div>
+        <div class="pair">
+          <div class="ba ba--before"><span class="b7-overline">Before</span><p>Oops, something went wrong with the BMC.</p></div>
+          <div class="ba"><span class="b7-overline">After</span><p>Secret bmc-r12-04 does not list https://10.20.0.42 in its bmc-addresses annotation. Add the address and the host reconnects.</p><span class="why">What went wrong, where, and the fix. No apology.</span></div>
+        </div>
+        <div class="pair">
+          <div class="ba ba--before"><span class="b7-overline">Before</span><p>B7 machine k3s-md-7xq2c is done.</p></div>
+          <div class="ba"><span class="b7-overline">After</span><p>Beskar7Machine k3s-md-7xq2c is Provisioned.</p><span class="why">The full kind name and the phase.</span></div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+  // Theme toggle: an explicit choice on <html> wins over the system setting; logos follow the theme.
+  (() => {
+    const root = document.documentElement, mq = matchMedia('(prefers-color-scheme: dark)');
+    const dark = () => root.dataset.theme ? root.dataset.theme === 'dark' : mq.matches;
+    const sync = () => {
+      for (const b of document.querySelectorAll('[data-b7-theme-toggle]')) b.textContent = dark() ? 'Light theme' : 'Dark theme';
+      for (const img of document.querySelectorAll('img[data-b7-logo]')) img.src = `packages/design/src/assets/logos/beskar7-${img.dataset.b7Logo}-color-${dark() ? 'dark' : 'light'}.svg`;
+    };
+    document.addEventListener('click', e => { if (e.target.closest('[data-b7-theme-toggle]')) { root.dataset.theme = dark() ? 'light' : 'dark'; sync(); } });
+    mq.addEventListener('change', sync);
+    sync();
+  })();
+</script>
+</body>
+</html>

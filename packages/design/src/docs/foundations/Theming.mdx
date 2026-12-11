@@ -1,0 +1,30 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Foundations/Theming" />
+
+# Theming
+
+Light is the default. `tokens.css` switches every theme token on `data-theme="dark"` on `<html>` (or on any element, to theme part of a page), and follows `prefers-color-scheme` when no `data-theme` is set.
+
+```tsx
+import { useTheme, ThemeToggle } from "@beskar7/design";
+
+const { mode, resolved, setMode } = useTheme(); // mode: "system" | "light" | "dark"
+```
+
+Without React:
+
+```ts
+import { createTheme, inlineThemeScript } from "@beskar7/design";
+
+const theme = createTheme(); // storage key "beskar7-theme"
+theme.set("dark");
+```
+
+Put `inlineThemeScript()` in `<head>` so a stored choice applies before the first paint.
+
+## Rules
+
+- The dark theme is void-tinted steel: `bg` steel-950, `surface` steel-900, never navy and never neutral grey.
+- Components never paint inside a `[data-theme]` selector; they use the tokens, and the tokens change.
+- Give the second theme the same care: check every story under the toolbar's dark theme. The a11y addon runs in both.

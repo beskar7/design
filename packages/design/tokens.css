@@ -119,6 +119,8 @@
   --sub: #3F4455;
   --muted: #555A6B;
   --accent: #EF9743;
+  --accent-hover: #F7BC82;
+  --accent-press: #C46F1C;
   --accent-soft: #F7BC82;
   --accent-line: #C46F1C;
   --on-accent: #02030F;
@@ -152,6 +154,8 @@
   --sub: #CDD1DA;
   --muted: #9AA0AE;
   --accent: #EF9743;
+  --accent-hover: #F7BC82;
+  --accent-press: #C46F1C;
   --accent-soft: #4A3220;
   --accent-line: #EF9743;
   --on-accent: #02030F;
@@ -186,6 +190,8 @@
     --sub: #CDD1DA;
     --muted: #9AA0AE;
     --accent: #EF9743;
+    --accent-hover: #F7BC82;
+    --accent-press: #C46F1C;
     --accent-soft: #4A3220;
     --accent-line: #EF9743;
     --on-accent: #02030F;
