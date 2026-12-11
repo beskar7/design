@@ -312,16 +312,25 @@ export function LogoGrid() {
   return (
     <div className="grid gap-4 [grid-template-columns:repeat(auto-fill,minmax(240px,1fr))]">
       {ways.flatMap(({ color, ground }) =>
-        (["mark", "horizontal", "stacked"] as const).map((lockup) => (
-          <figure key={`${lockup}-${color}`} className="m-0 grid gap-2">
+        (
+          [
+            ["mark", "lower"],
+            ["horizontal", "lower"],
+            ["horizontal", "capital"],
+            ["stacked", "lower"],
+            ["stacked", "capital"],
+          ] as const
+        ).map(([lockup, wordmark]) => (
+          <figure key={`${lockup}-${wordmark}-${color}`} className="m-0 grid gap-2">
             <div
               className="grid min-h-36 place-items-center rounded-base border border-line p-6"
               style={{ background: ground }}
             >
-              <Logo lockup={lockup} color={color} className="h-16 w-auto max-w-full" />
+              <Logo lockup={lockup} wordmark={wordmark} color={color} className="h-16 w-auto max-w-full" />
             </div>
             <figcaption className="font-mono text-overline text-muted">
-              beskar7-{lockup}-{color}.svg
+              beskar7-{lockup}
+              {wordmark === "capital" ? "-capital" : ""}-{color}.svg
             </figcaption>
           </figure>
         )),

@@ -7,8 +7,10 @@ chevron plates, the visible lower faces of the plates beneath. The geometry was
 measured from the approved raster logo and idealised: one isometric angle, a
 symmetric rhombus, equal gaps and plate thicknesses.
 
-The wordmark is "beskar7" set in Archivo (wght 640, wdth 112) and converted to
-outlines, so the SVGs need no font.
+The wordmark is set in Archivo (wght 640, wdth 112) and converted to outlines,
+so the SVGs need no font. Both cases are written until the maintainers pick
+one: lower-case "beskar7" under the plain names and capital-B "Beskar7" under
+the -capital names.
 
 Needs fontTools and brotli (pip install fonttools brotli). Run from the repo root:
     python3 scripts/build-logos.py
@@ -105,7 +107,7 @@ BX, BY, BW, BH = MARK_BOX
 PLATES = [top_plate(), chevron(GAP), chevron(2 * GAP + THICK)]
 
 
-def wordmark():
+def wordmark(text):
     from fontTools.ttLib import TTFont
     from fontTools.varLib import instancer
     from fontTools.pens.svgPathPen import SVGPathPen
@@ -116,7 +118,7 @@ def wordmark():
     font = instancer.instantiateVariableFont(font, {"wght": 640, "wdth": 112})
     cmap, glyphs = font.getBestCmap(), font.getGlyphSet()
     upm = font["head"].unitsPerEm
-    text, tracking = "beskar7", -0.01 * upm
+    tracking = -0.01 * upm
     x, parts = 0.0, []
     for ch in text:
         name = cmap[ord(ch)]
@@ -126,7 +128,7 @@ def wordmark():
         parts.append(pen.getCommands())
         x += glyphs[name].width + tracking
     bounds = BoundsPen(glyphs)
-    for ch in "bk7":
+    for ch in set(text):
         glyphs[cmap[ord(ch)]].draw(bounds)
     cap = font["OS/2"].sCapHeight
     return " ".join(parts), x - tracking, cap, bounds.bounds
@@ -152,15 +154,10 @@ WAYS = {
 }
 
 
-def main():
-    out = ROOT / "packages/design/src/assets/logos"
-    out.mkdir(parents=True, exist_ok=True)
-    words, advance, cap, (_, ymin, _, ymax) = wordmark()
+def lockups(out, suffix, words, advance, cap, bounds):
+    _, ymin, _, ymax = bounds
     for way, c in WAYS.items():
         fills = c["plates"]
-        # The mark alone: the box is the plates' extent plus the corner rounding.
-        (out / f"beskar7-mark-{way}.svg").write_text(
-            svg(f"{BX} {BY} {BW} {BH}", mark_body(fills), "Beskar7"))
         # Horizontal lockup: the mark 1.75 times the height of the wordmark.
         text_h = ymax - ymin
         mark_h = float(BH)
@@ -172,7 +169,7 @@ def main():
         ty = (total_h - text_h) / 2 + ymax  # top of the wordmark centred on the mark; glyphs are drawn with the baseline at 0
         body = mark_body(fills, dx=-BX * scale, dy=-BY * scale, scale=scale)
         body += f'<path fill="{c["text"]}" transform="translate({mark_w + gap:.1f} {ty:.1f})" d="{words}"/>'
-        (out / f"beskar7-horizontal-{way}.svg").write_text(
+        (out / f"beskar7-horizontal{suffix}-{way}.svg").write_text(
             svg(f"0 0 {total_w:.0f} {total_h:.0f}", body, "Beskar7"))
         # Stacked lockup: mark above the wordmark.
         s_scale = advance * 0.62 / BW
@@ -181,8 +178,24 @@ def main():
         s_total_h = s_mark_h + s_gap + text_h
         body = mark_body(fills, dx=(advance - s_mark_w) / 2 - BX * s_scale, dy=-BY * s_scale, scale=s_scale)
         body += f'<path fill="{c["text"]}" transform="translate(0 {s_mark_h + s_gap + ymax:.1f})" d="{words}"/>'
-        (out / f"beskar7-stacked-{way}.svg").write_text(
+        (out / f"beskar7-stacked{suffix}-{way}.svg").write_text(
             svg(f"0 0 {advance:.0f} {s_total_h:.0f}", body, "Beskar7"))
+
+
+WORDMARKS = {"": "beskar7", "-capital": "Beskar7"}
+
+
+def main():
+    out = ROOT / "packages/design/src/assets/logos"
+    out.mkdir(parents=True, exist_ok=True)
+    for way, c in WAYS.items():
+        # The mark alone: the box is the plates' extent plus the corner rounding.
+        (out / f"beskar7-mark-{way}.svg").write_text(
+            svg(f"{BX} {BY} {BW} {BH}", mark_body(c["plates"]), "Beskar7"))
+    # Two wordmarks until the maintainers pick one: lower-case "beskar7" (the
+    # default file names) and capital-B "Beskar7" (the -capital files).
+    for suffix, text in WORDMARKS.items():
+        lockups(out, suffix, *wordmark(text))
     print(f"wrote {len(list(out.glob('*.svg')))} logos to packages/design/src/assets/logos/")
 
 

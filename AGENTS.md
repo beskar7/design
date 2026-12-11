@@ -10,7 +10,7 @@ This repository holds the Beskar7 design system: the token source and its genera
 - Fonts are self-hosted (Archivo, DM Mono; SIL OFL 1.1, licences beside them). Do not add a request to Google Fonts or any other font host.
 - Commits are conventional (`feat:`, `fix:`, `docs:`, `chore:`) and signed off (`git commit -s`). Do not force-push to `main`.
 - Releases: never run `npm publish` from a terminal and never add an npm token. Only `release.yml` publishes, on a `vX.Y.Z` tag a maintainer asked for.
-- Naming: the product is **Beskar7** in text; the wordmark and CLI are lower-case `beskar7`. Host states are written exactly as the API writes them (`InUse`, `Provisioned`).
+- Naming: the product is **Beskar7** in text; the CLI is lower-case `beskar7`. The wordmark case is undecided: both lower-case (plain logo files) and capital-B (`-capital` files) ship; do not drop either until the maintainers decide. Host states are written exactly as the API writes them (`InUse`, `Provisioned`).
 
 ## The Claude Design System artifact
 

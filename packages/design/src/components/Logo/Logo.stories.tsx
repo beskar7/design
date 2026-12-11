@@ -47,3 +47,13 @@ export const OnVoid: Story = {
     </div>
   ),
 };
+
+/** Both wordmark cases ship until the maintainers pick one. Lower-case is the default. */
+export const Wordmarks: Story = {
+  render: () => (
+    <div className="grid gap-6">
+      <Logo wordmark="lower" className="h-10" />
+      <Logo wordmark="capital" className="h-10" />
+    </div>
+  ),
+};

@@ -29,7 +29,7 @@ Locally: `python3 -m http.server` in this folder, then open http://localhost:800
 - **Light**: top-plate canvas with white surfaces. **Dark**: void-tinted steel, never navy, never neutral grey.
 - **Archivo + DM Mono**, self-hosted. Headings semi-expanded on Archivo's width axis; mono for everything a machine wrote. Text floor 12px.
 - **Radius 3px** (2 for tags, 6 for dialogs). **No shadows.**
-- The wordmark is lower-case `beskar7`; the name in text is Beskar7. No wordplay on the name.
+- The name in text is Beskar7. Two wordmarks ship until the maintainers pick one: lower-case `beskar7` (the plain logo files) and capital-B Beskar7 (the `-capital` files; `<Logo wordmark="capital" />`). No wordplay on the name.
 
 ## Testing
 

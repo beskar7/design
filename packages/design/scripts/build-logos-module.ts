@@ -12,7 +12,10 @@ const entries: string[] = [];
 for (const file of readdirSync(dir)
   .filter((f) => f.endsWith(".svg"))
   .sort()) {
-  const m = /^beskar7-(mark|horizontal|stacked)-(color-dark|color-light|white|black)\.svg$/.exec(file);
+  const m =
+    /^beskar7-(mark|horizontal(?:-capital)?|stacked(?:-capital)?)-(color-dark|color-light|white|black)\.svg$/.exec(
+      file,
+    );
   if (!m) throw new Error(`unexpected logo file ${file}`);
   const svg = readFileSync(resolve(dir, file), "utf8").trim();
   const viewBox = /viewBox="([^"]+)"/.exec(svg)?.[1];

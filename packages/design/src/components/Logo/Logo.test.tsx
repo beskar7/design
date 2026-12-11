@@ -17,4 +17,13 @@ describe("Logo", () => {
     const { container } = render(<Logo lockup="mark" color="white" title="" />);
     expect(container.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
   });
+
+  it("draws the capital-B wordmark on request and the lower-case one by default", () => {
+    const { container: lower } = render(<Logo color="black" />);
+    const { container: capital } = render(<Logo color="black" wordmark="capital" />);
+    expect(lower.innerHTML).not.toEqual(capital.innerHTML);
+    const { container: mark } = render(<Logo lockup="mark" color="black" wordmark="capital" />);
+    const { container: markLower } = render(<Logo lockup="mark" color="black" />);
+    expect(mark.innerHTML).toEqual(markLower.innerHTML);
+  });
 });

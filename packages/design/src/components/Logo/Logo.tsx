@@ -6,15 +6,30 @@ export type LogoLockup = "mark" | "horizontal" | "stacked";
 /** auto follows the theme: color-light on a light ground, color-dark on a dark one. */
 export type LogoColor = "auto" | "color-dark" | "color-light" | "white" | "black";
 
+/**
+ * The wordmark's case. Both are drawn until the maintainers pick one:
+ * "lower" is beskar7, "capital" is Beskar7. The mark alone has no wordmark.
+ */
+export type LogoWordmark = "lower" | "capital";
+
 export interface LogoProps extends Omit<React.SVGAttributes<SVGSVGElement>, "children" | "color"> {
   lockup?: LogoLockup;
   color?: LogoColor;
+  wordmark?: LogoWordmark;
   /** The accessible name. Pass "" when the logo sits beside the word Beskar7 already. */
   title?: string;
 }
 
-function Art({ lockup, color, title, className, ...props }: LogoProps & { color: Exclude<LogoColor, "auto"> }) {
-  const art = logos[`${lockup ?? "horizontal"}/${color}`];
+function Art({
+  lockup = "horizontal",
+  color,
+  wordmark = "lower",
+  title,
+  className,
+  ...props
+}: LogoProps & { color: Exclude<LogoColor, "auto"> }) {
+  const art =
+    logos[`${lockup === "mark" || wordmark === "lower" ? lockup : `${lockup}-capital`}/${color}` as keyof typeof logos];
   const decorative = title === "";
   return (
     <svg

@@ -22,7 +22,7 @@ The mark is a notched top plate over two chevrons, the lower faces of the plates
 | the light canvas (`bg`, `plate-1`) or white | `beskar7-*-color-light.svg` (plates `void`, `steel-600`, `plate-3`) |
 | forge amber, photos, single-colour print | `beskar7-*-black.svg` or `beskar7-*-white.svg` |
 
-Clear space is one plate thickness on every side. Minimum size: 20px tall for the mark, 96px wide for the horizontal logo. Write the name **Beskar7** in text (capital B, no space before the 7); the wordmark is lower-case `beskar7`, as the CLI and the repository are.
+Clear space is one plate thickness on every side. Minimum size: 20px tall for the mark, 96px wide for the horizontal logo. Write the name **Beskar7** in text (capital B, no space before the 7). Two wordmarks ship until the maintainers pick one: lower-case `beskar7` (the plain files), as the CLI is, and capital-B Beskar7 (the `-capital` files).
 
 ## Colour
 
